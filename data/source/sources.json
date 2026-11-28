@@ -1,0 +1,99 @@
+{
+  "vv": {
+    "collection": "sentinel-1-rtc",
+    "item": "S1A_IW_GRDH_1SDV_20220812T004026_20220812T004051_044512_054FD9_rtc",
+    "asset": "vv",
+    "asset_metadata": [
+      {
+        "nodata": -32768,
+        "data_type": "float32",
+        "spatial_resolution": 10
+      }
+    ]
+  },
+  "vh": {
+    "collection": "sentinel-1-rtc",
+    "item": "S1A_IW_GRDH_1SDV_20220812T004026_20220812T004051_044512_054FD9_rtc",
+    "asset": "vh",
+    "asset_metadata": [
+      {
+        "nodata": -32768,
+        "data_type": "float32",
+        "spatial_resolution": 10
+      }
+    ]
+  },
+  "event_vv": {
+    "collection": "sentinel-1-rtc",
+    "item": "S1A_IW_GRDH_1SDV_20220905T004028_20220905T004053_044862_055BB0_rtc",
+    "asset": "vv",
+    "asset_metadata": [
+      {
+        "nodata": -32768,
+        "data_type": "float32",
+        "spatial_resolution": 10
+      }
+    ]
+  },
+  "recovery_vv": {
+    "collection": "sentinel-1-rtc",
+    "item": "S1A_IW_GRDH_1SDV_20220917T004028_20220917T004053_045037_056191_rtc",
+    "asset": "vv",
+    "asset_metadata": [
+      {
+        "nodata": -32768,
+        "data_type": "float32",
+        "spatial_resolution": 10
+      }
+    ]
+  },
+  "dem": {
+    "collection": "cop-dem-glo-30",
+    "item": "Copernicus_DSM_COG_10_N12_00_E077_00_DEM",
+    "asset": "data",
+    "asset_metadata": null
+  },
+  "B03": {
+    "collection": "sentinel-2-l2a",
+    "item": "S2A_MSIL2A_20220816T050711_R019_T43PGQ_20220816T195118",
+    "asset": "B03",
+    "asset_metadata": null
+  },
+  "B04": {
+    "collection": "sentinel-2-l2a",
+    "item": "S2A_MSIL2A_20220816T050711_R019_T43PGQ_20220816T195118",
+    "asset": "B04",
+    "asset_metadata": null
+  },
+  "B08": {
+    "collection": "sentinel-2-l2a",
+    "item": "S2A_MSIL2A_20220816T050711_R019_T43PGQ_20220816T195118",
+    "asset": "B08",
+    "asset_metadata": null
+  },
+  "B11": {
+    "collection": "sentinel-2-l2a",
+    "item": "S2A_MSIL2A_20220816T050711_R019_T43PGQ_20220816T195118",
+    "asset": "B11",
+    "asset_metadata": null
+  },
+  "SCL": {
+    "collection": "sentinel-2-l2a",
+    "item": "S2A_MSIL2A_20220816T050711_R019_T43PGQ_20220816T195118",
+    "asset": "SCL",
+    "asset_metadata": null
+  },
+  "rain_7d": {
+    "urls": [
+      "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2022/chirps-v3.0.sat.2022.09.04.tif",
+      "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2022/chirps-v3.0.sat.2022.09.03.tif",
+      "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2022/chirps-v3.0.sat.2022.09.02.tif",
+      "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2022/chirps-v3.0.sat.2022.09.01.tif",
+      "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2022/chirps-v3.0.sat.2022.08.31.tif",
+      "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2022/chirps-v3.0.sat.2022.08.30.tif",
+      "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/2022/chirps-v3.0.sat.2022.08.29.tif"
+    ],
+    "units": "mm",
+    "native_resolution_deg": 0.05
+  }
+}

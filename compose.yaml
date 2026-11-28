@@ -1,0 +1,25 @@
+services:
+  atlas:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+  db:
+    image: postgis/postgis:17-3.5
+    profiles: [spatial]
+    environment:
+      POSTGRES_DB: flood_atlas
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${ATLAS_DB_PASSWORD:-local-atlas}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - atlas_db:/var/lib/postgresql/data
+      - ./outputs:/study:ro
+      - ./db:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U atlas -d flood_atlas"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+volumes:
+  atlas_db:
