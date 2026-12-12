@@ -1,0 +1,31 @@
+{
+  "url": "https://raw.githubusercontent.com/Vonter/bbmp-citizen-grievances/d5f684c452af479ffdf577f6574873857041e0cc/data/citizen-grievances.csv.gz",
+  "sha256": "cd7c20690a52e7a64243c61dbe8125cbb384aa886be59ebe2d7c9c21a148c37d",
+  "revision": "d5f684c452af479ffdf577f6574873857041e0cc",
+  "files": {
+    "reports.csv": "54dafe011de4437dbf2b5d372a258e02bed9763b4a1e46b81f3b94e853571c25",
+    "ward_months.csv": "0838cf72138ef9dd05ede8d7a319bbe1f3f2965427d06a41990cf333dd2906ec"
+  },
+  "first": "2026-09-01",
+  "latest": "2026-12-06 12:29:00",
+  "categories": [
+    [
+      "Road Maintenance(Engg)",
+      "water stagnation"
+    ],
+    [
+      "Projects Central",
+      "Stagnation of water on road/ Water logging"
+    ]
+  ],
+  "months": [
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "raw_reports": 577,
+  "matched_reports": 545,
+  "unmatched": 6,
+  "excluded_status_matched": 26,
+  "attribution": "Sahaaya 2.0 / BBMP, Bengaluru Smart City Limited & Mahiti Kanaja via Vonter, ODbL 1.0"
+}

@@ -1,0 +1,1115 @@
+{
+  "algorithm": "XGBoost",
+  "explanation": "TreeSHAP \u00b7 raw log-odds",
+  "comparisons": [
+    {
+      "sensor": "SAR",
+      "algorithm": "Random Forest",
+      "spatial": {
+        "accuracy": 0.6181318681318682,
+        "precision": 0.34,
+        "recall": 0.2217391304347826,
+        "f1": 0.26842105263157895,
+        "iou": 0.15501519756838905,
+        "auc": 0.5239436004889122,
+        "ap": 0.3431440272996428,
+        "brier": 0.24251715270887458,
+        "confusion": [
+          [
+            399,
+            99
+          ],
+          [
+            179,
+            51
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.6373626373626373,
+        "precision": 0.35833333333333334,
+        "recall": 0.18695652173913044,
+        "f1": 0.24571428571428572,
+        "iou": 0.14006514657980457,
+        "auc": 0.5590361445783133,
+        "ap": 0.3511621152547204,
+        "brier": 0.23651388862193162,
+        "confusion": [
+          [
+            421,
+            77
+          ],
+          [
+            187,
+            43
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "SAR",
+      "algorithm": "Extra Trees",
+      "spatial": {
+        "accuracy": 0.679945054945055,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0,
+        "auc": 0.5470752575519469,
+        "ap": 0.36863400416617775,
+        "brier": 0.21706313305044467,
+        "confusion": [
+          [
+            495,
+            3
+          ],
+          [
+            230,
+            0
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.6785714285714286,
+        "precision": 0.35714285714285715,
+        "recall": 0.021739130434782608,
+        "f1": 0.040983606557377046,
+        "iou": 0.02092050209205021,
+        "auc": 0.6156189977300506,
+        "ap": 0.41182050898969713,
+        "brier": 0.2084671137690236,
+        "confusion": [
+          [
+            489,
+            9
+          ],
+          [
+            225,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "SAR",
+      "algorithm": "Logistic regression",
+      "spatial": {
+        "accuracy": 0.6813186813186813,
+        "precision": 0.4791666666666667,
+        "recall": 0.1,
+        "f1": 0.16546762589928057,
+        "iou": 0.09019607843137255,
+        "auc": 0.5753361271171643,
+        "ap": 0.41204499469900413,
+        "brier": 0.21412434065012717,
+        "confusion": [
+          [
+            473,
+            25
+          ],
+          [
+            207,
+            23
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.6923076923076923,
+        "precision": 0.55,
+        "recall": 0.14347826086956522,
+        "f1": 0.22758620689655173,
+        "iou": 0.12840466926070038,
+        "auc": 0.6453378732320587,
+        "ap": 0.457377664803594,
+        "brier": 0.20383270073683937,
+        "confusion": [
+          [
+            471,
+            27
+          ],
+          [
+            197,
+            33
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "SAR",
+      "algorithm": "XGBoost",
+      "spatial": {
+        "accuracy": 0.6318681318681318,
+        "precision": 0.32075471698113206,
+        "recall": 0.14782608695652175,
+        "f1": 0.20238095238095238,
+        "iou": 0.11258278145695365,
+        "auc": 0.5476776671905011,
+        "ap": 0.3517647448213007,
+        "brier": 0.22987112371671584,
+        "confusion": [
+          [
+            426,
+            72
+          ],
+          [
+            196,
+            34
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.6703296703296703,
+        "precision": 0.4444444444444444,
+        "recall": 0.17391304347826086,
+        "f1": 0.25,
+        "iou": 0.14285714285714285,
+        "auc": 0.5846079972062161,
+        "ap": 0.38421776252239537,
+        "brier": 0.2215745027341669,
+        "confusion": [
+          [
+            448,
+            50
+          ],
+          [
+            190,
+            40
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "Optical",
+      "algorithm": "Random Forest",
+      "spatial": {
+        "accuracy": 0.6043956043956044,
+        "precision": 0.32098765432098764,
+        "recall": 0.22608695652173913,
+        "f1": 0.2653061224489796,
+        "iou": 0.15294117647058825,
+        "auc": 0.5338222455037542,
+        "ap": 0.332406388497318,
+        "brier": 0.24363710877702355,
+        "confusion": [
+          [
+            388,
+            110
+          ],
+          [
+            178,
+            52
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.7060439560439561,
+        "precision": 0.5512820512820513,
+        "recall": 0.3739130434782609,
+        "f1": 0.44559585492227977,
+        "iou": 0.2866666666666667,
+        "auc": 0.6647983237297013,
+        "ap": 0.5054427606752186,
+        "brier": 0.20364171951329146,
+        "confusion": [
+          [
+            428,
+            70
+          ],
+          [
+            144,
+            86
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "Optical",
+      "algorithm": "Extra Trees",
+      "spatial": {
+        "accuracy": 0.6703296703296703,
+        "precision": 0.3333333333333333,
+        "recall": 0.043478260869565216,
+        "f1": 0.07692307692307693,
+        "iou": 0.04,
+        "auc": 0.5261044176706828,
+        "ap": 0.3312549652887271,
+        "brier": 0.22133234232726196,
+        "confusion": [
+          [
+            478,
+            20
+          ],
+          [
+            220,
+            10
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.7046703296703297,
+        "precision": 0.8947368421052632,
+        "recall": 0.07391304347826087,
+        "f1": 0.13654618473895583,
+        "iou": 0.07327586206896551,
+        "auc": 0.6661428321983587,
+        "ap": 0.4988061910446136,
+        "brier": 0.2004664579248937,
+        "confusion": [
+          [
+            496,
+            2
+          ],
+          [
+            213,
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "Optical",
+      "algorithm": "Logistic regression",
+      "spatial": {
+        "accuracy": 0.6895604395604396,
+        "precision": 0.5370370370370371,
+        "recall": 0.12608695652173912,
+        "f1": 0.20422535211267606,
+        "iou": 0.11372549019607843,
+        "auc": 0.5579360921948664,
+        "ap": 0.38571110517807117,
+        "brier": 0.21784939910352255,
+        "confusion": [
+          [
+            473,
+            25
+          ],
+          [
+            201,
+            29
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.6923076923076923,
+        "precision": 0.5454545454545454,
+        "recall": 0.1565217391304348,
+        "f1": 0.24324324324324326,
+        "iou": 0.13846153846153847,
+        "auc": 0.6544787847040334,
+        "ap": 0.4561499263287762,
+        "brier": 0.203409852316278,
+        "confusion": [
+          [
+            468,
+            30
+          ],
+          [
+            194,
+            36
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "Optical",
+      "algorithm": "XGBoost",
+      "spatial": {
+        "accuracy": 0.6346153846153846,
+        "precision": 0.36764705882352944,
+        "recall": 0.21739130434782608,
+        "f1": 0.273224043715847,
+        "iou": 0.15822784810126583,
+        "auc": 0.5382835690588441,
+        "ap": 0.3548238578397086,
+        "brier": 0.23499387080136666,
+        "confusion": [
+          [
+            412,
+            86
+          ],
+          [
+            180,
+            50
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.7225274725274725,
+        "precision": 0.6842105263157895,
+        "recall": 0.22608695652173913,
+        "f1": 0.33986928104575165,
+        "iou": 0.2047244094488189,
+        "auc": 0.6523703509690938,
+        "ap": 0.5237368968513609,
+        "brier": 0.1982989950471176,
+        "confusion": [
+          [
+            474,
+            24
+          ],
+          [
+            178,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "SAR + optical",
+      "algorithm": "Random Forest",
+      "spatial": {
+        "accuracy": 0.6318681318681318,
+        "precision": 0.35384615384615387,
+        "recall": 0.2,
+        "f1": 0.25555555555555554,
+        "iou": 0.1464968152866242,
+        "auc": 0.5566265060240964,
+        "ap": 0.3491398154775355,
+        "brier": 0.23291669976602686,
+        "confusion": [
+          [
+            414,
+            84
+          ],
+          [
+            184,
+            46
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.6936813186813187,
+        "precision": 0.5255474452554745,
+        "recall": 0.3130434782608696,
+        "f1": 0.3923705722070845,
+        "iou": 0.2440677966101695,
+        "auc": 0.6582067400034922,
+        "ap": 0.4746339440885802,
+        "brier": 0.20598983612567914,
+        "confusion": [
+          [
+            433,
+            65
+          ],
+          [
+            158,
+            72
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "SAR + optical",
+      "algorithm": "Extra Trees",
+      "spatial": {
+        "accuracy": 0.6620879120879121,
+        "precision": 0.39473684210526316,
+        "recall": 0.13043478260869565,
+        "f1": 0.19607843137254902,
+        "iou": 0.10869565217391304,
+        "auc": 0.5612362493452069,
+        "ap": 0.3719125369159877,
+        "brier": 0.22160741065821554,
+        "confusion": [
+          [
+            452,
+            46
+          ],
+          [
+            200,
+            30
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.6978021978021978,
+        "precision": 0.5543478260869565,
+        "recall": 0.2217391304347826,
+        "f1": 0.3167701863354037,
+        "iou": 0.1881918819188192,
+        "auc": 0.6737995460101275,
+        "ap": 0.4821873024892882,
+        "brier": 0.19844332979838275,
+        "confusion": [
+          [
+            457,
+            41
+          ],
+          [
+            179,
+            51
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "SAR + optical",
+      "algorithm": "Logistic regression",
+      "spatial": {
+        "accuracy": 0.6895604395604396,
+        "precision": 0.5294117647058824,
+        "recall": 0.1565217391304348,
+        "f1": 0.24161073825503357,
+        "iou": 0.13740458015267176,
+        "auc": 0.5436354112100575,
+        "ap": 0.3801131133887241,
+        "brier": 0.22089054658054258,
+        "confusion": [
+          [
+            466,
+            32
+          ],
+          [
+            194,
+            36
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.6868131868131868,
+        "precision": 0.5131578947368421,
+        "recall": 0.16956521739130434,
+        "f1": 0.2549019607843137,
+        "iou": 0.14606741573033707,
+        "auc": 0.6548803911297363,
+        "ap": 0.4661001513634333,
+        "brier": 0.2026142423797322,
+        "confusion": [
+          [
+            461,
+            37
+          ],
+          [
+            191,
+            39
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "SAR + optical",
+      "algorithm": "XGBoost",
+      "spatial": {
+        "accuracy": 0.6085164835164835,
+        "precision": 0.302158273381295,
+        "recall": 0.1826086956521739,
+        "f1": 0.22764227642276422,
+        "iou": 0.12844036697247707,
+        "auc": 0.5318665968220708,
+        "ap": 0.33034445157053305,
+        "brier": 0.24004409380058042,
+        "confusion": [
+          [
+            401,
+            97
+          ],
+          [
+            188,
+            42
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.6689560439560439,
+        "precision": 0.4485981308411215,
+        "recall": 0.20869565217391303,
+        "f1": 0.28486646884273,
+        "iou": 0.16608996539792387,
+        "auc": 0.6417539724113848,
+        "ap": 0.4321667196287318,
+        "brier": 0.20966873907797737,
+        "confusion": [
+          [
+            439,
+            59
+          ],
+          [
+            182,
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "Fusion",
+      "algorithm": "Random Forest",
+      "spatial": {
+        "accuracy": 0.7129120879120879,
+        "precision": 0.5660377358490566,
+        "recall": 0.391304347826087,
+        "f1": 0.46272493573264784,
+        "iou": 0.3010033444816054,
+        "auc": 0.707167801641348,
+        "ap": 0.48751202537335486,
+        "brier": 0.193958019161768,
+        "confusion": [
+          [
+            429,
+            69
+          ],
+          [
+            140,
+            90
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.7348901098901099,
+        "precision": 0.6107784431137725,
+        "recall": 0.4434782608695652,
+        "f1": 0.5138539042821159,
+        "iou": 0.34576271186440677,
+        "auc": 0.7403789069320761,
+        "ap": 0.579943118876363,
+        "brier": 0.18229555178525114,
+        "confusion": [
+          [
+            433,
+            65
+          ],
+          [
+            128,
+            102
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "Fusion",
+      "algorithm": "Extra Trees",
+      "spatial": {
+        "accuracy": 0.7142857142857143,
+        "precision": 0.6057692307692307,
+        "recall": 0.27391304347826084,
+        "f1": 0.3772455089820359,
+        "iou": 0.23247232472324722,
+        "auc": 0.6965950759559978,
+        "ap": 0.492412833323162,
+        "brier": 0.19510956024392995,
+        "confusion": [
+          [
+            457,
+            41
+          ],
+          [
+            167,
+            63
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.728021978021978,
+        "precision": 0.6290322580645161,
+        "recall": 0.3391304347826087,
+        "f1": 0.4406779661016949,
+        "iou": 0.2826086956521739,
+        "auc": 0.7313253012048192,
+        "ap": 0.5604308487616377,
+        "brier": 0.18421406570539678,
+        "confusion": [
+          [
+            452,
+            46
+          ],
+          [
+            152,
+            78
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "Fusion",
+      "algorithm": "Logistic regression",
+      "spatial": {
+        "accuracy": 0.6813186813186813,
+        "precision": 0.49122807017543857,
+        "recall": 0.24347826086956523,
+        "f1": 0.32558139534883723,
+        "iou": 0.19444444444444445,
+        "auc": 0.6248472149467434,
+        "ap": 0.4219377163513929,
+        "brier": 0.21857767160870903,
+        "confusion": [
+          [
+            440,
+            58
+          ],
+          [
+            174,
+            56
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.7046703296703297,
+        "precision": 0.5773195876288659,
+        "recall": 0.24347826086956523,
+        "f1": 0.3425076452599388,
+        "iou": 0.2066420664206642,
+        "auc": 0.7127990221756592,
+        "ap": 0.5239848968672605,
+        "brier": 0.19230187650218192,
+        "confusion": [
+          [
+            457,
+            41
+          ],
+          [
+            174,
+            56
+          ]
+        ]
+      }
+    },
+    {
+      "sensor": "Fusion",
+      "algorithm": "XGBoost",
+      "spatial": {
+        "accuracy": 0.695054945054945,
+        "precision": 0.521978021978022,
+        "recall": 0.41304347826086957,
+        "f1": 0.46116504854368934,
+        "iou": 0.2996845425867508,
+        "auc": 0.703710494150515,
+        "ap": 0.4937988245116944,
+        "brier": 0.19916995957230663,
+        "confusion": [
+          [
+            411,
+            87
+          ],
+          [
+            135,
+            95
+          ]
+        ]
+      },
+      "random": {
+        "accuracy": 0.7417582417582418,
+        "precision": 0.6179775280898876,
+        "recall": 0.4782608695652174,
+        "f1": 0.5392156862745098,
+        "iou": 0.3691275167785235,
+        "auc": 0.7456521739130435,
+        "ap": 0.5663455684179328,
+        "brier": 0.18113705173139766,
+        "confusion": [
+          [
+            430,
+            68
+          ],
+          [
+            120,
+            110
+          ]
+        ]
+      }
+    }
+  ],
+  "calibrated": {
+    "accuracy": 0.6771978021978022,
+    "precision": 0.4444444444444444,
+    "recall": 0.08695652173913043,
+    "f1": 0.14545454545454545,
+    "iou": 0.0784313725490196,
+    "auc": 0.6780513357778941,
+    "ap": 0.46303614655010067,
+    "brier": 0.19978949156169284,
+    "confusion": [
+      [
+        473,
+        25
+      ],
+      [
+        210,
+        20
+      ]
+    ]
+  },
+  "reliability": [
+    {
+      "predicted": 0.1504288250304524,
+      "observed": 0.16535433070866143,
+      "n": 127
+    },
+    {
+      "predicted": 0.3001796174616131,
+      "observed": 0.2867647058823529,
+      "n": 408
+    },
+    {
+      "predicted": 0.4632240709003944,
+      "observed": 0.4644808743169399,
+      "n": 183
+    },
+    {
+      "predicted": 0.6487876148392528,
+      "observed": 0.7,
+      "n": 10
+    }
+  ],
+  "shap": [
+    {
+      "feature": "area_km2",
+      "importance": 0.8286583774600301
+    },
+    {
+      "feature": "flow_cells",
+      "importance": 0.21881771835455016
+    },
+    {
+      "feature": "aspect_sin",
+      "importance": 0.18907447012204032
+    },
+    {
+      "feature": "slope_deg",
+      "importance": 0.16413591394314778
+    },
+    {
+      "feature": "aspect_cos",
+      "importance": 0.14292260671145113
+    },
+    {
+      "feature": "rain_month_mm",
+      "importance": 0.12978979993731826
+    },
+    {
+      "feature": "elevation_m",
+      "importance": 0.11688926748823948
+    },
+    {
+      "feature": "ndwi",
+      "importance": 0.10385612598690716
+    },
+    {
+      "feature": "vv_db",
+      "importance": 0.09917499486179153
+    },
+    {
+      "feature": "vv_vh_db",
+      "importance": 0.0840198615807202
+    },
+    {
+      "feature": "ndbi",
+      "importance": 0.06700405654027945
+    },
+    {
+      "feature": "waterway_m",
+      "importance": 0.0647239660816862
+    },
+    {
+      "feature": "ndvi",
+      "importance": 0.05293827337332154
+    },
+    {
+      "feature": "twi",
+      "importance": 0.04211860079098247
+    },
+    {
+      "feature": "vh_db",
+      "importance": 0.027089440794073168
+    }
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "test_blocks": [
+        "Central"
+      ],
+      "train_n": 602,
+      "test_n": 126,
+      "metrics": {
+        "accuracy": 0.6984126984126984,
+        "precision": 0.75,
+        "recall": 0.14285714285714285,
+        "f1": 0.24,
+        "iou": 0.13636363636363635,
+        "auc": 0.6601473922902495,
+        "ap": 0.5278073001663013,
+        "brier": 0.2112301090693881,
+        "confusion": [
+          [
+            82,
+            2
+          ],
+          [
+            36,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "test_blocks": [
+        "East"
+      ],
+      "train_n": 628,
+      "test_n": 100,
+      "metrics": {
+        "accuracy": 0.47,
+        "precision": 0.42105263157894735,
+        "recall": 0.16,
+        "f1": 0.2318840579710145,
+        "iou": 0.13114754098360656,
+        "auc": 0.582,
+        "ap": 0.5709106059761249,
+        "brier": 0.26011045053789256,
+        "confusion": [
+          [
+            39,
+            11
+          ],
+          [
+            42,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "test_blocks": [
+        "North"
+      ],
+      "train_n": 584,
+      "test_n": 144,
+      "metrics": {
+        "accuracy": 0.6180555555555556,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0,
+        "auc": 0.7771096827700602,
+        "ap": 0.6082541818081685,
+        "brier": 0.20231531684866827,
+        "confusion": [
+          [
+            89,
+            2
+          ],
+          [
+            53,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 4,
+      "test_blocks": [
+        "South"
+      ],
+      "train_n": 584,
+      "test_n": 144,
+      "metrics": {
+        "accuracy": 0.6388888888888888,
+        "precision": 0.4166666666666667,
+        "recall": 0.1,
+        "f1": 0.16129032258064516,
+        "iou": 0.08771929824561403,
+        "auc": 0.6714893617021277,
+        "ap": 0.45532111337550785,
+        "brier": 0.21163149319495606,
+        "confusion": [
+          [
+            87,
+            7
+          ],
+          [
+            45,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "fold": 5,
+      "test_blocks": [
+        "West"
+      ],
+      "train_n": 514,
+      "test_n": 214,
+      "metrics": {
+        "accuracy": 0.8271028037383178,
+        "precision": 0.25,
+        "recall": 0.02857142857142857,
+        "f1": 0.05128205128205128,
+        "iou": 0.02631578947368421,
+        "auc": 0.7067837190742219,
+        "ap": 0.29945512329244944,
+        "brier": 0.1551979925892445,
+        "confusion": [
+          [
+            176,
+            3
+          ],
+          [
+            34,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "samples": 728,
+  "positives": 230,
+  "block_count": 5,
+  "external_event": {
+    "samples": 364,
+    "positives": 58,
+    "metrics": {
+      "accuracy": 0.8104395604395604,
+      "precision": 0.37209302325581395,
+      "recall": 0.27586206896551724,
+      "f1": 0.31683168316831684,
+      "iou": 0.18823529411764706,
+      "auc": 0.7274622492675231,
+      "ap": 0.3317657605363824,
+      "brier": 0.14426708904232316,
+      "confusion": [
+        [
+          279,
+          27
+        ],
+        [
+          42,
+          16
+        ]
+      ]
+    },
+    "baseline": {
+      "accuracy": 0.8406593406593407,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0,
+      "auc": 0.5,
+      "ap": 0.15934065934065933,
+      "brier": 0.15847270861007126,
+      "confusion": [
+        [
+          306,
+          0
+        ],
+        [
+          58,
+          0
+        ]
+      ]
+    },
+    "area_auc": 0.6951205769664188,
+    "area_ap": 0.29961764078265346,
+    "priority_n": 73,
+    "hits": {
+      "score": 23,
+      "area_km2": 25
+    }
+  },
+  "run": "20261212T115323Z-808297",
+  "provenance": {
+    "title": "AI-Powered Urban Flood Risk and Infrastructure Exposure Mapping Using SAR\u2013Optical Data Fusion and Explainable Machine Learning: A Case Study of Bengaluru",
+    "event": "2026-12-06",
+    "region": "Greater Bengaluru",
+    "label_type": "Sahaaya 2.0",
+    "description": "Each filing records reported waterlogging. A ward with zero filings may still have flooded. The December model ranks reporting likelihood and cannot verify flooded streets or predict water depth.",
+    "sources": [
+      {
+        "name": "Sahaaya 2.0 \u00b7 BBMP / Bengaluru Smart City / Mahiti Kanaja \u00b7 ODbL",
+        "url": "https://github.com/Vonter/bbmp-citizen-grievances/blob/d5f684c452af479ffdf577f6574873857041e0cc/DATA.md"
+      },
+      {
+        "name": "Bengaluru \u00b7 369 GBA wards",
+        "url": "https://raw.githubusercontent.com/urbanmorph/notf/4962a36a8ea106bacc1187c7a551a6bbf126ac89/website/public/assets/data/boundaries/bengaluru-wards.geojson"
+      },
+      {
+        "name": "Sentinel-1 RTC \u00b7 Aug\u2013Nov 2026",
+        "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc"
+      },
+      {
+        "name": "Sentinel-2 L2A \u00b7 Apr, Oct & Nov 2026",
+        "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
+      },
+      {
+        "name": "Copernicus DEM GLO-30 \u00b7 static",
+        "url": "https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30"
+      },
+      {
+        "name": "CHIRPS v3 \u00b7 Aug\u2013Nov 2026 \u00b7 November preliminary",
+        "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/"
+      },
+      {
+        "name": "\u00a9 OpenStreetMap contributors \u00b7 waterways Aug 31, infrastructure Dec 1",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      {
+        "name": "15 September \u00b7 The New Indian Express",
+        "url": "https://www.newindianexpress.com/cities/bengaluru/2026/Sep/16/evening-rain-blitz-leaves-bengaluru-waterlogged"
+      },
+      {
+        "name": "5\u20136 October \u00b7 The New Indian Express",
+        "url": "https://www.newindianexpress.com/cities/bengaluru/2026/Oct/06/173mm-rainfall-uproots-trees-hits-traffic-across-bengaluru"
+      }
+    ]
+  },
+  "bounds": [
+    [
+      12.816107431511838,
+      77.43660098899738
+    ],
+    [
+      13.163773170121779,
+      77.80393270971209
+    ]
+  ],
+  "pixel_m": 30,
+  "thresholds": [
+    0.21240536364736423,
+    0.3820482680894009
+  ],
+  "exposure": {
+    "area_km2": 713.4823519576174,
+    "high_km2": 297.4007453207828,
+    "modeled": 364,
+    "total": 369,
+    "high": 73,
+    "road_covered_km": 1538.799039022174,
+    "road_km": 550.9953684520544,
+    "buildings_covered": 1431,
+    "buildings": 552
+  },
+  "observations": {
+    "url": "https://raw.githubusercontent.com/Vonter/bbmp-citizen-grievances/d5f684c452af479ffdf577f6574873857041e0cc/data/citizen-grievances.csv.gz",
+    "sha256": "cd7c20690a52e7a64243c61dbe8125cbb384aa886be59ebe2d7c9c21a148c37d",
+    "revision": "d5f684c452af479ffdf577f6574873857041e0cc",
+    "files": {
+      "reports.csv": "54dafe011de4437dbf2b5d372a258e02bed9763b4a1e46b81f3b94e853571c25",
+      "ward_months.csv": "0838cf72138ef9dd05ede8d7a319bbe1f3f2965427d06a41990cf333dd2906ec"
+    },
+    "first": "2026-09-01",
+    "latest": "2026-12-06 12:29:00",
+    "categories": [
+      [
+        "Road Maintenance(Engg)",
+        "water stagnation"
+      ],
+      [
+        "Projects Central",
+        "Stagnation of water on road/ Water logging"
+      ]
+    ],
+    "months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "raw_reports": 577,
+    "matched_reports": 545,
+    "unmatched": 6,
+    "excluded_status_matched": 26,
+    "attribution": "Sahaaya 2.0 / BBMP, Bengaluru Smart City Limited & Mahiti Kanaja via Vonter, ODbL 1.0"
+  },
+  "refit": 1092,
+  "skipped": 0
+}

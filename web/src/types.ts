@@ -13,7 +13,26 @@ export type Report = {
   run: string;
   bounds: [[number, number], [number, number]];
   pixel_m: number;
-  block_m: number;
+  algorithm: string;
+  explanation: string;
+  skipped: number;
+  refit: number;
+  observations: {
+    matched_reports: number;
+    raw_reports: number;
+    unmatched: number;
+    excluded_status_matched: number;
+  };
+  external_event: {
+    area_auc: number;
+    area_ap: number;
+    priority_n: number;
+    hits: { score: number; area_km2: number };
+    samples: number;
+    positives: number;
+    metrics: Metric;
+    baseline: Metric;
+  };
   thresholds: number[];
   samples: number;
   positives: number;
@@ -25,8 +44,6 @@ export type Report = {
     event: string;
     label_type: string;
     description: string;
-    inputs: string;
-    ward_vintage: string;
     sources: { name: string; url: string }[];
   };
   comparisons: {
@@ -41,19 +58,15 @@ export type Report = {
   exposure: {
     area_km2: number;
     high_km2: number;
-    coverage_pct: number;
+    total: number;
+    modeled: number;
+    high: number;
     road_km: number;
-    road_pct: number;
+
     buildings: number;
-    building_pct: number;
+
     road_covered_km: number;
     buildings_covered: number;
-    wards: {
-      name: string;
-      covered_km2: number;
-      high_km2: number;
-      high_pct: number;
-    }[];
   };
 };
 export type Layer =
@@ -61,10 +74,19 @@ export type Layer =
   | "buildings"
   | "waterways"
   | "wards"
-  | "inventory"
   | "exposed_roads"
   | "exposed_buildings";
-export type Surface = "risk" | "spread" | "terrain";
+export type Surface =
+  "risk" | "spread" | "terrain" | "reports" | "sep" | "oct" | "nov" | "dec";
+export type Filing = { id: string; date: string; status: string };
+export type Ward = {
+  name: string;
+  corporation: string;
+  score: number | null;
+  spread: number | null;
+  reports: number | null;
+  priority: boolean;
+};
 export type Inspection = {
   covered: boolean;
   reason?: string;
@@ -93,5 +115,6 @@ export const names: Record<string, string> = {
   flow_cells: "Flow accumulation",
   twi: "Terrain wetness",
   waterway_m: "Waterway distance",
-  rain_7d_mm: "Seven-day rainfall",
+  rain_month_mm: "Prior month rain",
+  area_km2: "Ward area",
 };

@@ -539,3 +539,38 @@ footer {
     font-size: 12px;
   }
 }
+
+.forward {
+  margin-bottom: 16px;
+}
+.cardhead .quiet {
+  white-space: nowrap;
+}
+.filings {
+  max-height: 200px;
+}
+.ward-link {
+  border: 0;
+  background: transparent;
+  color: #20584e;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.panel a {
+  color: #20584e;
+}
+.mapgrid aside p {
+  font-size: 13px;
+  margin: 8px 0;
+}
+.map {
+  height: clamp(490px, 58vh, 670px);
+}
+@media (max-width: 700px) {
+  .map {
+    height: 390px;
+  }
+}

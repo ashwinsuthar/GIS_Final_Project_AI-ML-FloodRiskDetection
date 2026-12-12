@@ -4,3 +4,10 @@ web/node_modules
 web/dist
 **/__pycache__
 .cache
+
+
+data/source
+data/reference
+data/processed
+data/pilot.json
+outputs/20261128T211439Z-db08e1

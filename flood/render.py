@@ -6,10 +6,9 @@ from rasterio.enums import Resampling
 from rasterio.transform import array_bounds
 from rasterio.warp import calculate_default_transform, reproject, transform_bounds
 
-from .exposure import HIGH, LOW
 
-
-def render(dest, bands, profile):
+def render(dest, bands, profile, thresholds):
+    LOW, HIGH = thresholds
     prob, disagreement, dem = bands
     bounds = array_bounds(*prob.shape, profile["transform"])
     transform, w, h = calculate_default_transform(

@@ -1,26 +1,29 @@
-"""Read-only API for versioned GIS layers, downloadable artifacts and pixel explanations."""
+"""Read-only API for versioned GIS layers, downloadable artifacts and ward explanations."""
 
 import json
 import os
 from functools import lru_cache
 from pathlib import Path
 
-import joblib
-import numpy as np
-import rasterio as rio
-import xgboost as xgb
+import geopandas as gpd
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pyproj import Transformer
-
-from .features import BANDS
+from shapely.geometry import Point
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = Path(os.environ.get("FLOOD_OUTPUT", ROOT / "outputs"))
 WEB = ROOT / "web/dist"
 FILES = {
     "report.json",
+    "filings.json",
+    "details.json",
+    "sources.json",
+    "reports.csv",
+    "ward_months.csv",
+    "training.csv",
+    "november.csv",
+    "december.csv",
     "susceptibility.tif",
     "risk.png",
     "terrain.png",
@@ -33,14 +36,17 @@ FILES = {
     "waterways.geojson",
     "inventory.geojson",
 }
-app = FastAPI(title="Bengaluru Flood Atlas", version="1.0.0")
+app = FastAPI(title="Bengaluru Flood Atlas", version="2.0.0")
 
 
 def run_dir(run):
     if not run or any(c not in "0123456789TZ-abcdef" for c in run):
         raise HTTPException(404, "Unknown run")
     directory = OUTPUT / run
-    if not (directory / "report.json").is_file():
+    if (
+        not (directory / "report.json").is_file()
+        or not (directory / "filings.json").is_file()
+    ):
         raise HTTPException(404, "Run unavailable")
     return directory
 
@@ -62,12 +68,17 @@ def current():
 def artifact(run: str, name: str):
     if name not in FILES:
         raise HTTPException(404, "Unknown layer")
-    return FileResponse(run_dir(run) / name)
+    path = run_dir(run) / name
+    if not path.is_file():
+        raise HTTPException(404, "Layer unavailable")
+    return FileResponse(path)
 
 
 @lru_cache(maxsize=2)
-def fitted(path):
-    return joblib.load(path / "model.joblib")
+def lookup(path):
+    return gpd.read_file(path / "wards.geojson"), json.loads(
+        (path / "details.json").read_text(encoding="utf8")
+    )
 
 
 @app.get("/api/runs/{run}/pixel")
@@ -75,34 +86,24 @@ def pixel(
     run: str, lat: float = Query(ge=-90, le=90), lon: float = Query(ge=-180, le=180)
 ):
     folder = run_dir(run)
-    with rio.open(folder / "susceptibility.tif") as ds:
-        x, y = Transformer.from_crs(4326, ds.crs, always_xy=True).transform(lon, lat)
-        if not (
-            ds.bounds.left <= x < ds.bounds.right
-            and ds.bounds.bottom < y <= ds.bounds.top
-        ):
-            return {"covered": False, "reason": "Outside the study grid"}
-        cell = next(ds.sample([(x, y)], masked=True))
-        if np.ma.getmaskarray(cell).any():
-            return {"covered": False, "reason": "Masked or missing observations"}
-    with rio.open(folder / "predictors.tif") as ds:
-        values = next(ds.sample([(x, y)]))
-    model = fitted(folder)["model"]
-    shap = model.get_booster().predict(
-        xgb.DMatrix(values[None, :]), pred_contribs=True
-    )[0]
+    wards, details = lookup(folder)
+    indices = wards.sindex.query(Point(lon, lat), predicate="within")
+    if len(indices) != 1:
+        return {"covered": False, "reason": "Outside Bengaluru or on a ward boundary"}
+    row = wards.iloc[indices[0]]
+    name = row["name"]
+    if name not in details:
+        return {
+            "covered": False,
+            "name": name,
+            "reason": "Insufficient matching observations",
+        }
     return {
         "covered": True,
-        "score": float(cell[0]),
-        "spread": float(cell[1]),
-        "base_margin": float(shap[-1]),
-        "drivers": sorted(
-            [
-                {"feature": n, "value": float(v), "shap": float(s)}
-                for n, v, s in zip(BANDS, values, shap[:-1], strict=True)
-            ],
-            key=lambda d: -abs(d["shap"]),
-        ),
+        "name": name,
+        "score": float(row.score),
+        "spread": float(row.spread),
+        **details[name],
     }
 
 

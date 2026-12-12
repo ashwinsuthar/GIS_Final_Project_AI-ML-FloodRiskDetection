@@ -7,6 +7,8 @@ import {
   names,
   type Inspection,
   type Layer,
+  type Filing,
+  type Ward,
   type Report,
   type Surface,
 } from "./types";
@@ -23,170 +25,195 @@ const styles: Record<Layer, L.PathOptions> = {
     fillColor: "#ee7451",
     fillOpacity: 0.86,
   },
-  inventory: {},
 };
 const surfaces: Record<Surface, string> = {
-  risk: "Susceptibility",
+  reports: "All filings · Sep–6 Dec",
+  sep: "Filings · 15 Sep",
+  oct: "Filings · 5–6 Oct",
+  nov: "Filings · November",
+  dec: "Filings · 1–6 Dec",
+  risk: "Dec · report priority",
   spread: "Model disagreement",
   terrain: "Elevation",
 };
 const labels: Record<Layer, string> = {
-  roads: "Road network",
-  buildings: "Building footprints",
+  roads: "Major roads",
+  buildings: "Civic & institutional buildings",
   waterways: "Mapped waterways",
-  wards: "Ward boundaries",
-  exposed_roads: "High-zone roads",
-  exposed_buildings: "High-zone buildings",
-  inventory: "Training inventory",
+  wards: "Boundary lines",
+  exposed_roads: "Priority roads",
+  exposed_buildings: "Priority buildings",
 };
 type Props = { r: Report };
+const filters: Partial<Record<Surface, (f: Filing) => boolean>> = {
+  reports: () => true,
+  sep: (f) => f.date === "2026-09-15",
+  oct: (f) => ["2026-10-05", "2026-10-06"].includes(f.date),
+  nov: (f) => f.date.startsWith("2026-11"),
+  dec: (f) => f.date.startsWith("2026-12"),
+};
+const colors = ["#d5e1da", "#84bbb7", "#388587", "#164651"];
+async function get(r: Report, name: string) {
+  const res = await fetch(file(r, name));
+  if (!res.ok) throw Error("Could not load " + name);
+  return res.json();
+}
 export function Explorer({ r }: Props) {
   const el = useRef<HTMLDivElement>(null),
     map = useRef<L.Map | null>(null);
-  const [surface, view] = useState<Surface>("risk"),
-    [opacity, setOpacity] = useState(0.77);
-  const [active, toggle] = useState<Layer[]>(["roads", "waterways", "wards"]);
-  const [loc, select] = useState<L.LatLng | null>(null),
-    [result, inspect] = useState<Inspection | null>(null);
-  const [problem, err] = useState(""),
-    [pixelErr, pixelError] = useState("");
-  const [busy, loading] = useState(false);
-  const cache = useRef(new Map<Layer, L.GeoJSON>()),
-    selected = useRef<L.CircleMarker | null>(null);
+  const polygons = useRef(new Map<string, L.Polygon>());
+  const [surface, view] = useState<Surface>("reports"),
+    [opacity, setOpacity] = useState(0.9);
+  const [active, toggle] = useState<Layer[]>(["wards"]);
+  const [wards, setWards] = useState<Ward[]>([]),
+    [current, select] = useState("");
+  const [filings, setFilings] = useState<Record<string, Filing[]>>({});
+  const [details, inspect] = useState<Record<string, Inspection>>({});
+  const [problem, err] = useState("");
+  const filter = filters[surface];
+  const list = (name: string) =>
+    (filings[name] || []).filter(filter || filters.reports!);
+  const selected = wards.find((w) => w.name === current);
+  const ranked = wards
+    .filter((w) => w.score != null)
+    .sort((a, b) =>
+      filter ? list(b.name).length - list(a.name).length : b.score! - a.score!,
+    );
+  function choose(name: string) {
+    select(name);
+    const poly = polygons.current.get(name);
+    if (!name) map.current?.fitBounds(r.bounds);
+    if (poly)
+      map.current?.fitBounds(poly.getBounds(), {
+        padding: [40, 40],
+        maxZoom: 14,
+      });
+  }
   useEffect(() => {
     const m = L.map(el.current!, {
       zoomControl: false,
-      attributionControl: true,
       preferCanvas: true,
       zoomSnap: 0.25,
-      maxZoom: 19,
-      minZoom: 11,
+      maxZoom: 18,
+      minZoom: 8,
+      maxBounds: L.latLngBounds(r.bounds).pad(0.25),
     });
     map.current = m;
-    m.fitBounds(r.bounds, { padding: [8, 8] });
+    m.fitBounds(r.bounds);
     m.attributionControl.setPrefix(false);
     m.attributionControl.addAttribution(
-      "© OpenStreetMap contributors · DataMeet",
+      "Sahaaya 2.0 · GBA wards · © OpenStreetMap contributors",
     );
-    L.control.scale({ imperial: false, position: "bottomleft" }).addTo(m);
-    L.control.zoom({ position: "topleft" }).addTo(m);
-    L.rectangle(r.bounds, {
-      weight: 1,
-      color: "#65847b",
-      fill: false,
-      interactive: false,
-      dashArray: "4 5",
-    }).addTo(m);
-    m.on("click", (e) => select(e.latlng));
+    L.control.scale({ imperial: false }).addTo(m);
+    L.control.zoom().addTo(m);
     const resize = new ResizeObserver(() => m.invalidateSize());
     resize.observe(el.current!);
+    let stopped = false;
+    Promise.all(
+      ["wards.geojson", "filings.json", "details.json"].map((f) => get(r, f)),
+    )
+      .then(([data, records, drivers]) => {
+        if (stopped) return;
+        const items: Ward[] = [];
+        L.geoJSON(data, {
+          onEachFeature: (f, l) => {
+            const w: Ward = f.properties;
+            items.push(w);
+            const polygon = l as L.Polygon;
+            polygons.current.set(w.name, polygon);
+            polygon.on("click", () => select(w.name));
+            polygon.bindTooltip(w.name, { sticky: true });
+          },
+        }).addTo(m);
+        setFilings(records);
+        inspect(drivers);
+        setWards(items.sort((a, b) => a.name.localeCompare(b.name)));
+      })
+      .catch((e) => err(String(e)));
     return () => {
+      stopped = true;
       resize.disconnect();
-      cache.current.clear();
+      polygons.current.clear();
       m.remove();
       map.current = null;
     };
   }, [r]);
   useEffect(() => {
-    const m = map.current!;
-    const image = L.imageOverlay(file(r, surface + ".png"), r.bounds, {
-      opacity,
-      interactive: false,
-      pane: "tilePane",
-    }).addTo(m);
-    return () => {
-      image.remove();
-    };
-  }, [surface, opacity, r]);
-  useEffect(() => {
-    const m = map.current!,
-      ctrl = new AbortController();
-    const loaded: L.Layer[] = [];
-    err("");
-    async function draw(key: Layer) {
-      let geo = cache.current.get(key);
-      if (!geo) {
-        const res = await fetch(file(r, key + ".geojson"), {
-          signal: ctrl.signal,
-        });
-        if (!res.ok) throw Error("Unable to load " + labels[key]);
-        const data = await res.json();
-        if (ctrl.signal.aborted) return;
-        geo = L.geoJSON(data, {
-          interactive: false,
-          style: styles[key],
-          pointToLayer: (f, latlng) =>
-            L.circleMarker(latlng, {
-              radius: 3,
-              weight: 1,
-              color: "#fff",
-              fillColor: f.properties.label ? "#a33b29" : "#3e706f",
-              fillOpacity: 0.9,
-              interactive: false,
-            }),
-        });
-        cache.current.set(key, geo);
-      }
-      if (!ctrl.signal.aborted) {
-        geo.addTo(m);
-        loaded.push(geo);
-      }
+    for (const w of wards) {
+      const poly = polygons.current.get(w.name)!;
+      const count = list(w.name).length;
+      const shade =
+        colors[count === 0 ? 0 : count === 1 ? 1 : count < 5 ? 2 : 3];
+      const focus = w.name === current;
+      poly.setStyle({
+        color: focus ? "#102f29" : "#466158",
+        weight: focus ? 3 : active.includes("wards") ? 0.7 : 0,
+        opacity: focus ? 1 : 0.65,
+        fillOpacity: filter && w.reports !== null ? opacity : 0,
+        fillColor: shade,
+      });
+      poly.setTooltipContent(
+        w.name +
+          " · " +
+          (w.score === null
+            ? "Unmatched"
+            : filter
+              ? count + " filings"
+              : "Dec score " + fmt(w.score, 3)),
+      );
     }
-    Promise.all(active.map(draw)).catch((e) => {
-      if (!ctrl.signal.aborted) err(String(e));
-    });
+    if (current) polygons.current.get(current)?.bringToFront();
+    if (!filter) {
+      const layer = L.imageOverlay(file(r, surface + ".png"), r.bounds, {
+        opacity,
+        pane: "tilePane",
+      }).addTo(map.current!);
+      return () => {
+        layer.remove();
+      };
+    }
+  }, [wards, filings, current, active, opacity, surface, r]);
+  const cache = useRef(new Map<Layer, L.GeoJSON>());
+  useEffect(() => {
+    const layers: L.GeoJSON[] = [];
+    let stop = false;
+    for (const key of active) {
+      if (key === "wards") continue;
+      const add = async () => {
+        let layer = cache.current.get(key);
+        if (!layer) {
+          const data = await get(r, key + ".geojson");
+          if (stop) return;
+          layer = L.geoJSON(data, { interactive: false, style: styles[key] });
+          cache.current.set(key, layer);
+        }
+        layer.addTo(map.current!);
+        layers.push(layer);
+      };
+      add().catch((e) => err(String(e)));
+    }
     return () => {
-      ctrl.abort();
-      loaded.forEach((l) => l.remove());
+      stop = true;
+      layers.forEach((l) => l.remove());
     };
   }, [active, r]);
-  useEffect(() => {
-    if (!loc) return;
-    const ctrl = new AbortController();
-    selected.current?.remove();
-    selected.current = L.circleMarker(loc, {
-      radius: 7,
-      weight: 3,
-      color: "white",
-      fillColor: "#123c38",
-      fillOpacity: 1,
-      interactive: false,
-    }).addTo(map.current!);
-    inspect(null);
-    pixelError("");
-    loading(true);
-    fetch("/api/runs/" + r.run + "/pixel?lat=" + loc.lat + "&lon=" + loc.lng, {
-      signal: ctrl.signal,
-    })
-      .then(async (res) => {
-        if (!res.ok) throw Error("Pixel lookup failed");
-        return res.json();
-      })
-      .then((v) => {
-        if (!ctrl.signal.aborted) inspect(v);
-      })
-      .catch((e) => {
-        if (!ctrl.signal.aborted) pixelError(String(e));
-      })
-      .finally(() => {
-        if (!ctrl.signal.aborted) loading(false);
-      });
-    return () => ctrl.abort();
-  }, [loc, r]);
   return (
     <>
       <div className="mapgrid">
         <section className="mapcard">
           <div className="cardhead">
             <div>
-              <span className="eyebrow">Study map</span>
+              <span className="eyebrow">
+                {filter ? "Municipal observations" : "Model & terrain"}
+              </span>
               <h2>{surfaces[surface]}</h2>
             </div>
             <button
               className="quiet"
-              onClick={() =>
-                map.current?.fitBounds(r.bounds, { padding: [8, 8] })
-              }
+              onClick={() => {
+                map.current?.fitBounds(r.bounds);
+                select("");
+              }}
             >
               ⌖ Fit area
             </button>
@@ -195,29 +222,49 @@ export function Explorer({ r }: Props) {
             <div
               className="map"
               ref={el}
-              aria-label="Interactive Bengaluru flood map"
+              aria-label="Interactive Bengaluru ward map"
             />
-            <div className="north" aria-hidden="true">
+            <div className="north">
               ▲<small>N</small>
             </div>
           </div>
           <div className="legend">
-            {surface === "risk" ? (
+            {filter ? (
+              <>
+                {" "}
+                {["0", "1", "2–4", "5+"].map((label, i) => (
+                  <span key={label}>
+                    <i
+                      className="dot"
+                      style={{
+                        background: colors[i],
+                        display: "inline-block",
+                        marginRight: 6,
+                      }}
+                    />
+                    {label}
+                  </span>
+                ))}{" "}
+                <b>
+                  {wards.reduce((n, w) => n + list(w.name).length, 0)} filings
+                </b>
+              </>
+            ) : surface === "risk" ? (
               <>
                 <i className="dot low" />
-                Low &lt; {r.thresholds[0]}
-                <i className="dot med" />
-                Moderate
-                <i className="dot high" />
-                High ≥ {r.thresholds[1]}
+                Lower 40% <i className="dot med" />
+                Middle 40% <i className="dot high" />
+                Top 20%
               </>
             ) : surface === "spread" ? (
               <>
-                <i className="scale spread" /> Fold score SD · 0 to 0.35+
+                <i className="scale spread" />
+                Fold SD · 0 to 0.35+
               </>
             ) : (
               <>
-                <i className="scale terrain" /> Elevation · lower to higher
+                <i className="scale terrain" />
+                Lower to higher
               </>
             )}
             <span className="muted">Blank · no coverage</span>
@@ -226,25 +273,47 @@ export function Explorer({ r }: Props) {
         <aside className="panel">
           <h2>Map layers</h2>
           <label className="field" htmlFor="surface">
-            Raster surface
+            Show on map
           </label>
           <select
             id="surface"
             value={surface}
             onChange={(e) => view(e.target.value as Surface)}
           >
-            {Object.entries(surfaces).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
+            {Object.entries(surfaces).map(([key, label]) => (
+              <option value={key} key={key}>
+                {label}
               </option>
             ))}
           </select>
+          <label className="field" htmlFor="ward">
+            Find a ward
+          </label>
+          <select
+            id="ward"
+            value={current}
+            onChange={(e) => choose(e.target.value)}
+          >
+            <option value="">All Bengaluru</option>
+            {wards.map((w) => (
+              <option key={w.name}>{w.name}</option>
+            ))}
+          </select>
+          {selected && (
+            <p>
+              {selected.score === null
+                ? "No matching coverage"
+                : list(current).length +
+                  " filings · Dec score " +
+                  fmt(selected.score, 3)}
+            </p>
+          )}
           <label className="field slider" htmlFor="opacity">
             Opacity <b>{Math.round(opacity * 100)}%</b>
           </label>
           <input
-            id="opacity"
             type="range"
+            id="opacity"
             min="0"
             max="1"
             step=".01"
@@ -252,17 +321,17 @@ export function Explorer({ r }: Props) {
             onChange={(e) => setOpacity(+e.target.value)}
           />
           <div className="rule" />
-          <div className="field">Vector overlays</div>
+          <div className="field">Infrastructure & boundaries</div>
           {Object.entries(labels).map(([key, label]) => (
             <label key={key} className="check">
               <input
                 type="checkbox"
                 checked={active.includes(key as Layer)}
                 onChange={() =>
-                  toggle((a) =>
-                    a.includes(key as Layer)
-                      ? a.filter((x) => x !== key)
-                      : [...a, key as Layer],
+                  toggle((prev) =>
+                    prev.includes(key as Layer)
+                      ? prev.filter((x) => x !== key)
+                      : [...prev, key as Layer],
                   )
                 }
               />
@@ -274,64 +343,112 @@ export function Explorer({ r }: Props) {
       </div>
       <div className="lowergrid">
         <section className="panel">
-          <span className="eyebrow">Point inspection</span>
-          <h2>
-            {loc
-              ? fmt(loc.lat, 4) + "° N, " + fmt(loc.lng, 4) + "° E"
-              : "Inspect a map cell"}
-          </h2>
-          <div aria-live="polite">
-            {!loc ? (
+          <span className="eyebrow">Ward inspection</span>
+          <h2>{current || "Select a Bengaluru ward"}</h2>
+          {!selected ? (
+            <p>
+              Click the map or choose a name to inspect dated complaint IDs and
+              the model explanation. The 15 September and 5–6 October views
+              filter by filing date. A filing may refer to an earlier incident.
+            </p>
+          ) : selected.score === null ? (
+            <p>No matched ward-month records. Excluded from the model.</p>
+          ) : (
+            <>
               <p>
-                Click the map to see a cell’s score and the features driving its
-                prediction.
+                {selected.corporation} · December reporting score{" "}
+                <strong>{fmt(selected.score, 3)}</strong> · fold SD{" "}
+                {fmt(selected.spread!, 3)}
               </p>
-            ) : busy ? (
-              <p>Reading pixel…</p>
-            ) : pixelErr ? (
-              <p>{pixelErr}</p>
-            ) : result?.covered ? (
-              <>
-                <p>
-                  <strong>{fmt(result.score!, 3)}</strong> calibrated score ·{" "}
-                  {fmt(result.spread!, 3)} fold SD
-                </p>
-                {result.drivers!.slice(0, 3).map((d) => (
-                  <div className="row" key={d.feature}>
-                    {names[d.feature]}
-                    <b>
-                      {d.shap > 0 ? "+" : ""}
-                      {fmt(d.shap, 3)}
-                    </b>
+              {details[current]?.drivers?.slice(0, 4).map((d) => (
+                <div className="row" key={d.feature}>
+                  {names[d.feature]}
+                  <b>
+                    {d.shap > 0 ? "+" : ""}
+                    {fmt(d.shap, 3)}
+                  </b>
+                </div>
+              ))}
+              <small>{r.explanation} · before calibration</small>
+              <h3>
+                {list(current).length} filings ·{" "}
+                {filter ? surfaces[surface] : "all dates"}
+              </h3>
+              <div className="scroll filings">
+                {list(current).map((f) => (
+                  <div key={f.id} className="row">
+                    <b>#{f.id}</b>
+                    <span>{f.date}</span>
+                    {f.status}
                   </div>
                 ))}
-                <small>Local TreeSHAP contributions in raw log-odds.</small>
-              </>
-            ) : (
-              <p>{result?.reason}</p>
-            )}
-          </div>
+              </div>
+            </>
+          )}
+          <h3>Independent event reports</h3>
+          <p>
+            <a
+              href={r.provenance.sources.at(-2)!.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              15 September 2026
+            </a>{" "}
+            · Waterlogging near Manyata Tech Park on the route toward Hebbal.
+          </p>
+          <p>
+            <a
+              href={r.provenance.sources.at(-1)!.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              5–6 October 2026
+            </a>{" "}
+            · GBA officials reported waterlogging in Hennur, Doddanekundi, ITPL
+            and Indiranagar, and flooding at Hoodi and Shivananda Circle
+            underpasses.
+          </p>
+          <small>News coverage is separate from the complaint inventory.</small>
         </section>
         <section className="panel">
-          <span className="eyebrow">Exposure by ward</span>
-          <h2>High-zone footprint</h2>
+          <span className="eyebrow">
+            {filter ? "Reported waterlogging" : "Model ranking"}
+          </span>
+          <h2>
+            {filter ? "Most filings in view" : "December reporting priority"}
+          </h2>
+          <p>
+            Scores estimate relative likelihood of a filing. The November model
+            identified {r.external_event.metrics.confusion[1][1]} of{" "}
+            {r.external_event.positives} wards with filings at a 0.5 cutoff.
+          </p>
           <div className="scroll">
             <table>
               <thead>
                 <tr>
-                  <th>Ward in study area</th>
-                  <th>High area</th>
-                  <th>Of coverage</th>
+                  <th>Ward</th>
+                  <th>Filings{!filter ? " · all" : ""}</th>
+                  <th>Dec score</th>
                 </tr>
               </thead>
               <tbody>
-                {r.exposure.wards.map((w) => (
-                  <tr key={w.name}>
-                    <td>{w.name}</td>
-                    <td>{fmt(w.high_km2, 3)} km²</td>
-                    <td>{fmt(w.high_pct)}%</td>
-                  </tr>
-                ))}
+                {ranked
+                  .filter((w) => !filter || list(w.name).length > 0)
+                  .slice(0, 10)
+                  .map((w) => (
+                    <tr key={w.name}>
+                      <td>
+                        <button
+                          className="ward-link"
+                          onClick={() => choose(w.name)}
+                        >
+                          {w.name}
+                        </button>
+                      </td>
+                      <td>{list(w.name).length}</td>
+                      <td>{fmt(w.score!, 3)}</td>
+                    </tr>
+                  ))}
               </tbody>
             </table>
           </div>

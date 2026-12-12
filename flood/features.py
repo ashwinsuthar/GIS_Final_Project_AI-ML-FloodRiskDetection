@@ -1,4 +1,4 @@
-"""Common 30 m grid, terrain routing and event-separated SAR proxy inventory."""
+"""Aggregate observed pre-month predictors over actual ward polygons."""
 
 import heapq
 
@@ -6,7 +6,7 @@ import geopandas as gpd
 import numpy as np
 import rasterio as rio
 from rasterio.features import rasterize
-from scipy.ndimage import distance_transform_edt, median_filter
+from scipy.ndimage import distance_transform_edt
 
 SAR = ["vv_db", "vh_db", "vv_vh_db"]
 OPTICAL = ["ndvi", "ndwi", "ndbi"]
@@ -18,7 +18,8 @@ CONTEXT = [
     "flow_cells",
     "twi",
     "waterway_m",
-    "rain_7d_mm",
+    "rain_month_mm",
+    "area_km2",
 ]
 BANDS = SAR + OPTICAL + CONTEXT
 GROUPS = {
@@ -67,20 +68,6 @@ def accumulation(dem, cell):
     return count.reshape(h, w)
 
 
-def load_stack(path):
-    with rio.open(path) as src:
-        if src.crs != rio.crs.CRS.from_string(CRS) or list(src.descriptions) != BANDS:
-            raise ValueError(f"Expected {CRS} and named bands {BANDS}")
-        if (
-            src.transform.b
-            or src.transform.d
-            or src.transform.a <= 0
-            or src.transform.e != -src.transform.a
-        ):
-            raise ValueError("Expected a north-up square metric grid")
-        return src.read(masked=True).astype("float32").filled(np.nan), src.profile
-
-
 def write_raster(path, arrays, names, profile):
     profile = {
         **profile,
@@ -100,8 +87,16 @@ def db(a):
     return 10 * np.log10(np.where(a > 0, a, np.nan))
 
 
-def prepare(source, reference, dest):
-    dest.mkdir(parents=True, exist_ok=True)
+# Target month -> earlier radar and optical scenes, previous rainfall month.
+DATES = {
+    "2026-09": ("2026-08-22", "2026-04-22", "2026_08"),
+    "2026-10": ("2026-09-27", "2026-04-22", "2026_09"),
+    "2026-11": ("2026-10-21", "2026-10-29", "2026_10"),
+    "2026-12": ("2026-11-14", "2026-11-23", "2026_11"),
+}
+
+
+def prepare(source, reference, wards):
     with rio.open(source / "dem.tif") as ds:
         profile = ds.profile.copy()
 
@@ -136,70 +131,64 @@ def prepare(source, reference, dest):
     if not channels.any():
         raise ValueError("No mapped waterway intersects this grid")
     distance = distance_transform_edt(channels == 0) * cell
-    vv, vh = db(read("vv")), db(read("vh"))
-    # Original August 2022 PB04.00 L2A product uses a -1000 DN reflectance offset.
-    green, red, nir, swir = [read(b) - 1000 for b in ("B03", "B04", "B08", "B11")]
+    import pandas as pd
+
+    zones = rasterize(
+        ((geom, i) for i, geom in enumerate(wards.geometry, 1)),
+        out_shape=dem.shape,
+        transform=profile["transform"],
+    )
+    total = np.bincount(zones.ravel())[1:]
+    if (
+        len(total) != len(wards)
+        or not total.all()
+        or cell != 30
+        or profile["crs"] != CRS
+    ):
+        raise ValueError("Expected complete 30 m Bengaluru UTM grid")
+
+    def mean(grid):
+        valid = np.isfinite(grid) & (zones > 0)
+        zone = zones[valid]
+        n = np.bincount(zone, minlength=len(total) + 1)[1:]
+        sums = np.bincount(zone, weights=grid[valid], minlength=len(total) + 1)[1:]
+        return np.divide(sums, n, out=np.full_like(sums, np.nan), where=n > 0)
 
     def ndi(a, b):
         return np.clip((a - b) / np.where(a + b > 0, a + b, np.nan), -1, 1)
 
-    scl = read("SCL")
-    land = np.isin(scl, [4, 5])
-    predictors = np.array(
-        [
-            vv,
-            vh,
-            vv - vh,
-            ndi(nir, red),
-            ndi(green, nir),
-            ndi(swir, nir),
-            dem,
-            slope,
-            np.sin(aspect),
-            np.cos(aspect),
-            flow,
-            wetness,
-            distance,
-            read("rain_7d"),
+    context = [
+        mean(g)
+        for g in [dem, slope, np.sin(aspect), np.cos(aspect), flow, wetness, distance]
+    ]
+    rows = []
+    for month, (radar, optical, rain) in DATES.items():
+        if max(radar[:7], optical[:7], rain.replace("_", "-")) >= month:
+            raise ValueError("Predictors must precede target month")
+        vv, vh = [db(read(radar + "_" + b)) for b in ("vv", "vh")]
+        # Sentinel-2 L2A PB 05.xx, BOA_ADD_OFFSET = -1000 DN.
+        green, red, nir, swir = [
+            read(optical + "_" + b) - 1000 for b in ("B03", "B04", "B08", "B11")
         ]
-    )
-    predictors[:, ~land] = np.nan
-    write_raster(dest / "predictors.tif", predictors, BANDS, profile)
-    event, recovery = [
-        median_filter(db(read(b)), size=3) for b in ("event_vv", "recovery_vv")
-    ]
-    valid = np.isfinite(predictors).all(axis=0) & (slope < 7)
-    positive = valid & (event < -14) & (recovery - event >= 3)
-    negative = (
-        valid & (event > -11) & (recovery > -11) & (np.abs(event - recovery) <= 2)
-    )
-    labels = np.full(dem.shape, np.nan)
-    labels[positive] = 1
-    labels[negative] = 0
-    write_raster(dest / "sar_candidates.tif", [labels], ["sar_proxy"], profile)
-    # Retain all positive candidates and a deterministic sample of stable background.
-    rng = np.random.default_rng(42)
-    pos, neg = np.flatnonzero(positive), np.flatnonzero(negative)
-    if not len(pos) or not len(neg):
-        raise ValueError(
-            f"Insufficient proxy classes ({len(pos)} positive, {len(neg)} negative)"
+        land = np.isin(read(optical + "_SCL"), [4, 5])
+        indices = [ndi(nir, red), ndi(green, nir), ndi(swir, nir)]
+        land &= np.isfinite(indices).all(axis=0)
+        sar = np.isfinite(vv) & np.isfinite(vh)
+        values = [mean(np.where(sar, g, np.nan)) for g in (vv, vh, vv - vh)]
+        values.extend(mean(np.where(land, g, np.nan)) for g in indices)
+        values.extend(
+            context + [mean(read("rain_" + rain)), wards.area.to_numpy() / 1e6]
         )
-    sample = np.r_[
-        pos, rng.choice(neg, size=min(len(neg), len(pos) * 3), replace=False)
-    ]
-    rows, cols = np.unravel_index(sample, dem.shape)
-    x, y = rio.transform.xy(profile["transform"], rows, cols)
-    points = gpd.GeoDataFrame(
-        {
-            "label": labels.ravel()[sample].astype(int),
-            "event": "2022-09-05",
-            "source": "S1 RTC change proxy",
-        },
-        geometry=gpd.points_from_xy(x, y),
-        crs=CRS,
-    )
-    points.to_crs(4326).to_file(dest / "inventory.geojson", driver="GeoJSON")
-    print(
-        f"Proxy inventory: {len(pos)} darkening/recovery pixels, {len(sample) - len(pos)} stable controls",
-        flush=True,
+        frame = pd.DataFrame(dict(zip(BANDS, values, strict=True)))
+        frame["name"] = wards.name.to_numpy()
+        frame["corporation"] = wards.corporation.to_numpy()
+        frame["month"] = month
+        frame["sar_fraction"] = mean(sar)
+        frame["clear_land_fraction"] = mean(land)
+        rows.append(frame)
+    return (
+        pd.concat(rows, ignore_index=True),
+        zones,
+        np.where(zones, dem, np.nan),
+        profile,
     )

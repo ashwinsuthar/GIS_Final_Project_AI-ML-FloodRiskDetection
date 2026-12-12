@@ -1,10 +1,8 @@
 """Paired sensor ablations, held-out spatial evaluation, calibration and TreeSHAP."""
 
-import geopandas as gpd
 import numpy as np
-import rasterio as rio
 import xgboost as xgb
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
@@ -17,42 +15,28 @@ from sklearn.metrics import (
     recall_score,
     roc_auc_score,
 )
-from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
+from sklearn.model_selection import (
+    LeaveOneGroupOut,
+    StratifiedGroupKFold,
+    StratifiedKFold,
+)
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 from .features import BANDS, GROUPS
 
-
-def samples(path, cube, profile, block_m):
-    pts = gpd.read_file(path)
-    if pts.crs is None or not pts.geom_type.eq("Point").all():
-        raise ValueError("Inventory needs georeferenced Point features")
-    if (
-        not {"label", "source", "event"} <= set(pts.columns)
-        or not pts.label.isin([0, 1]).all()
-    ):
-        raise ValueError("Each point needs binary label, source and event")
-    if pts[["event", "source"]].isna().any().any() or pts.event.nunique() != 1:
-        raise ValueError("Use one documented event per predictor stack")
-    pts = pts.to_crs(profile["crs"])
-    r, c = map(
-        np.asarray,
-        rio.transform.rowcol(profile["transform"], pts.geometry.x, pts.geometry.y),
-    )
-    if np.any((r < 0) | (c < 0) | (r >= cube.shape[1]) | (c >= cube.shape[2])):
-        raise ValueError("Inventory outside raster extent")
-    if len(np.unique(r * cube.shape[2] + c)) != len(pts):
-        raise ValueError("Multiple labels in the same raster cell")
-    X = cube[:, r, c].T
-    if not np.isfinite(X).all():
-        raise ValueError("Inventory contains points on masked pixels")
-    x, y = rio.transform.xy(profile["transform"], r, c)
-    blocks = np.array(
-        [f"{int(e // block_m)}_{int(n // block_m)}" for e, n in zip(x, y)]
-    )
-    return X, pts.label.to_numpy(dtype=int), blocks
+ALGORITHMS = ["Random Forest", "Extra Trees", "Logistic regression", "XGBoost"]
 
 
 def estimator(algorithm):
+    if algorithm == "Logistic regression":
+        return make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
+    if algorithm == "Extra Trees":
+        return ExtraTreesClassifier(
+            n_estimators=100, min_samples_leaf=3, random_state=42, n_jobs=2
+        )
+    if algorithm not in ALGORITHMS:
+        raise ValueError(algorithm)
     if algorithm == "Random Forest":
         return RandomForestClassifier(
             n_estimators=90,
@@ -103,58 +87,94 @@ def metrics(y, p):
     }
 
 
-def calibrator(X, y, groups):
+def margin(model, X):
+    p = np.clip(model.predict_proba(X)[:, 1].astype(float), 1e-6, 1 - 1e-6)
+    return np.log(p / (1 - p))
+
+
+def fit(algorithm, X, y, groups):
     raw = np.empty(len(y))
     for a, b in splits(y, groups, 3):
-        m = estimator("XGBoost").fit(X[a], y[a])
-        raw[b] = m.predict(X[b], output_margin=True)
-    return LogisticRegression(C=100).fit(raw[:, None], y)
+        raw[b] = margin(estimator(algorithm).fit(X[a], y[a]), X[b])
+    sigmoid = LogisticRegression(C=100).fit(raw[:, None], y)
+    return estimator(algorithm).fit(X, y), sigmoid
 
 
 def probability(model, sigmoid, X):
-    return sigmoid.predict_proba(model.predict(X, output_margin=True)[:, None])[:, 1]
+    return sigmoid.predict_proba(margin(model, X)[:, None])[:, 1]
+
+
+def explain(model, X):
+    if isinstance(model, xgb.XGBClassifier):
+        shap = model.get_booster().predict(xgb.DMatrix(X), pred_contribs=True)
+        return "TreeSHAP · raw log-odds", shap[:, :-1], shap[:, -1]
+    if hasattr(model, "steps"):
+        scaler, lr = model.steps[0][1], model.steps[1][1]
+        return (
+            "Standardized linear contributions · log-odds",
+            scaler.transform(X) * lr.coef_[0],
+            np.full(len(X), lr.intercept_[0]),
+        )
+    # Additive per-feature probability changes from root to leaf, averaged across trees.
+    delta = np.zeros_like(X, dtype=float)
+    base = 0.0
+    for tree in model.estimators_:
+        t = tree.tree_
+        p = t.value[:, 0, 1] / t.value[:, 0, :].sum(axis=1)
+        base += p[0]
+        parents = np.full(t.node_count, -1)
+        internal = t.children_left >= 0
+        for children in [t.children_left, t.children_right]:
+            parents[children[internal]] = np.flatnonzero(internal)
+        row, node = tree.decision_path(X).nonzero()
+        used = node != 0
+        parent = parents[node[used]]
+        np.add.at(delta, (row[used], t.feature[parent]), p[node[used]] - p[parent])
+    n = len(model.estimators_)
+    return "Tree path contributions · raw score", delta / n, np.full(len(X), base / n)
 
 
 def evaluate(X, y, blocks):
-    spatial = splits(y, blocks, 4)
+    spatial = list(LeaveOneGroupOut().split(X, y, blocks))
     random = list(
-        StratifiedKFold(n_splits=4, shuffle=True, random_state=42).split(X, y)
+        StratifiedKFold(n_splits=len(spatial), shuffle=True, random_state=42).split(
+            X, y
+        )
     )
-    scores, fold_models = [], []
-    out = np.empty(len(y))
-    contributions = np.zeros_like(X)
-    fold_details = []
+    scores = []
     for sensor, names in GROUPS.items():
         xx = X[:, [BANDS.index(n) for n in names]]
-        for algorithm in ("Random Forest", "XGBoost"):
+        for algorithm in ALGORITHMS:
             row = {"sensor": sensor, "algorithm": algorithm}
             for scheme, folds in (("spatial", spatial), ("random", random)):
                 pred = np.empty(len(y))
-                for fold, (a, b) in enumerate(folds):
-                    model = estimator(algorithm).fit(xx[a], y[a])
-                    pred[b] = model.predict_proba(xx[b])[:, 1]
-                    if (
-                        sensor == "Fusion"
-                        and algorithm == "XGBoost"
-                        and scheme == "spatial"
-                    ):
-                        sig = calibrator(xx[a], y[a], blocks[a])
-                        out[b] = probability(model, sig, xx[b])
-                        fold_models.append((model, sig))
-                        contributions[b] = model.get_booster().predict(
-                            xgb.DMatrix(xx[b]), pred_contribs=True
-                        )[:, :-1]
-                        fold_details.append(
-                            {
-                                "fold": fold + 1,
-                                "test_blocks": sorted(set(blocks[b])),
-                                "train_n": len(a),
-                                "test_n": len(b),
-                                "metrics": metrics(y[b], out[b]),
-                            }
-                        )
+                for a, b in folds:
+                    pred[b] = (
+                        estimator(algorithm).fit(xx[a], y[a]).predict_proba(xx[b])[:, 1]
+                    )
                 row[scheme] = metrics(y, pred)
             scores.append(row)
+    # Selection never sees the subsequent month or the random-fold results.
+    winner = max(
+        (r for r in scores if r["sensor"] == "Fusion"), key=lambda r: r["spatial"]["ap"]
+    )
+    algorithm = winner["algorithm"]
+    out = np.empty(len(y))
+    contributions = np.zeros_like(X)
+    fold_details = []
+    for fold, (a, b) in enumerate(spatial, 1):
+        model, sig = fit(algorithm, X[a], y[a], blocks[a])
+        out[b] = probability(model, sig, X[b])
+        method, contributions[b], _ = explain(model, X[b])
+        fold_details.append(
+            {
+                "fold": fold,
+                "test_blocks": sorted(set(blocks[b])),
+                "train_n": len(a),
+                "test_n": len(b),
+                "metrics": metrics(y[b], out[b]),
+            }
+        )
     bins = []
     for i in range(5):
         use = (out >= i / 5) & ((out < (i + 1) / 5) if i < 4 else (out <= 1))
@@ -166,8 +186,6 @@ def evaluate(X, y, blocks):
                     "n": int(use.sum()),
                 }
             )
-    final = estimator("XGBoost").fit(X, y)
-    sig = calibrator(X, y, blocks)
     shap = sorted(
         [
             {"feature": name, "importance": float(v)}
@@ -176,6 +194,8 @@ def evaluate(X, y, blocks):
         key=lambda row: -row["importance"],
     )
     report = {
+        "algorithm": algorithm,
+        "explanation": method,
         "comparisons": scores,
         "calibrated": metrics(y, out),
         "reliability": bins,
@@ -185,4 +205,4 @@ def evaluate(X, y, blocks):
         "positives": int(y.sum()),
         "block_count": len(set(blocks)),
     }
-    return report, final, sig, fold_models
+    return report, fit(algorithm, X, y, blocks)

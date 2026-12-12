@@ -8,31 +8,31 @@ function Stats({ r }: { r: Report }) {
   const e = r.exposure;
   const entries = [
     [
-      "Modeled land",
-      fmt(e.area_km2),
-      "km²",
-      fmt(e.coverage_pct) + "% of study grid",
-      "▧",
+      "Waterlogging filings",
+      fmt(r.observations.matched_reports, 0),
+      "",
+      "1 Sep – 6 Dec 2026 · matched records",
+      "≋",
     ],
     [
-      "High susceptibility",
-      fmt(e.high_km2, 2),
-      "km²",
-      "Calibrated score ≥ " + r.thresholds[1],
+      "Wards screened",
+      fmt(e.modeled, 0),
+      "/ " + e.total,
+      fmt(e.high, 0) + " wards in the top fifth",
       "◩",
     ],
     [
-      "Exposed roads",
-      fmt(e.road_km, 2),
+      "Major roads",
+      fmt(e.road_km),
       "km",
-      fmt(e.road_pct) + "% of covered road length",
+      "In top-fifth wards · " + fmt(e.road_covered_km, 0) + " km screened",
       "⌁",
     ],
     [
-      "Exposed buildings",
+      "Civic & institutional buildings",
       fmt(e.buildings, 0),
       "",
-      fmt(e.building_pct) + "% of covered footprints",
+      "In top-fifth wards · " + fmt(e.buildings_covered, 0) + " screened",
       "▦",
     ],
   ];
@@ -56,8 +56,47 @@ function Stats({ r }: { r: Report }) {
 function Evaluation({ r }: { r: Report }) {
   const [scheme, change] = useState<"spatial" | "random">("spatial");
   const m = r.calibrated;
+  const hold = r.external_event;
+  const baseline = hold.baseline.brier;
+  const sorted = [...r.comparisons].sort((a, b) => b[scheme].ap - a[scheme].ap);
   return (
     <>
+      <section className="panel forward">
+        <span className="eyebrow">November 2026 · held out by date</span>
+        <h2>
+          {r.algorithm} · {hold.positives} of {hold.samples} wards had filings
+        </h2>
+        <p>
+          Trained on September and October. November ROC AUC{" "}
+          <b>{fmt(hold.metrics.auc, 3)}</b> · average precision{" "}
+          <b>{fmt(hold.metrics.ap, 3)}</b> · Brier{" "}
+          <b>{fmt(hold.metrics.brier, 3)}</b> versus {fmt(baseline, 3)} for a
+          constant training prevalence. Lower Brier is better.
+        </p>
+        <p>
+          Ranking by ward area alone gave AUC {fmt(hold.area_auc, 3)} and
+          average precision {fmt(hold.area_ap, 3)}. Of the {hold.positives}{" "}
+          wards with reports, the model’s top {hold.priority_n} included{" "}
+          {hold.hits.score}. Choosing the {hold.priority_n} largest wards
+          included {hold.hits.area_km2}. Larger wards have more opportunities
+          for a report.
+        </p>
+        <p>
+          At 0.5 the model flagged {hold.metrics.confusion[1][1]} wards
+          correctly, missed {hold.metrics.confusion[1][0]} and flagged{" "}
+          {hold.metrics.confusion[0][1]} without reports. Precision{" "}
+          {fmt(hold.metrics.precision, 3)} · recall{" "}
+          {fmt(hold.metrics.recall, 3)} · F1 {fmt(hold.metrics.f1, 3)}.
+        </p>
+        <p>
+          {hold.metrics.brier >= baseline
+            ? "The November scores did not improve on the constant baseline by Brier score. "
+            : ""}
+          December uses the same algorithm refitted on {r.refit} ward-months
+          through November. These are retrospective comparisons with one later
+          month.
+        </p>
+      </section>
       <div className="panel">
         <div className="cardhead flush">
           <div>
@@ -75,9 +114,13 @@ function Evaluation({ r }: { r: Report }) {
           </select>
         </div>
         <p>
-          All eight configurations use the same {r.samples} inventory points and
-          four paired folds. Fusion includes SAR, optical, terrain, drainage and
-          rainfall predictors.
+          All 16 configurations use {r.samples} September–October ward-months.
+          Each spatial fold holds out one of five city corporations. Random
+          folds may include the same ward in both sets. The December model uses
+          the highest spatial average precision among the four full fusion
+          models. Fusion adds terrain, waterways, previous-month rainfall and
+          ward area. Scores below are uncalibrated. Classification metrics use
+          0.5.
         </p>
         <div className="scroll">
           <table>
@@ -99,7 +142,7 @@ function Evaluation({ r }: { r: Report }) {
               </tr>
             </thead>
             <tbody>
-              {r.comparisons.map((row) => (
+              {sorted.map((row) => (
                 <tr key={row.algorithm + row.sensor}>
                   <td>{row.algorithm}</td>
                   <td>{row.sensor}</td>
@@ -124,11 +167,12 @@ function Evaluation({ r }: { r: Report }) {
       </div>
       <div className="lowergrid">
         <section className="panel">
-          <span className="eyebrow">Deployed fused XGBoost</span>
+          <span className="eyebrow">{r.algorithm} · full fusion</span>
           <h2>Spatial calibration</h2>
           <p>
-            Sigmoid calibration uses training blocks within each outer fold. The{" "}
-            {r.block_m} m blocks keep pixels from the same block together.
+            Sigmoid calibration uses only training corporations in each fold.
+            These folds also informed model selection. See November above for
+            independent temporal evaluation.
           </p>
           <div className="row">
             Spatial ROC AUC<b>{fmt(m.auc, 3)}</b>
@@ -163,12 +207,9 @@ function Evaluation({ r }: { r: Report }) {
           </table>
         </section>
         <section className="panel">
-          <span className="eyebrow">TreeSHAP</span>
+          <span className="eyebrow">{r.explanation}</span>
           <h2>Feature contributions</h2>
-          <p>
-            Mean absolute contribution to raw log-odds on held-out spatial
-            folds.
-          </p>
+          <p>Mean absolute contribution on held-out spatial folds.</p>
           {r.shap.slice(0, 8).map((s) => (
             <div className="barrow" key={s.feature}>
               <div>
@@ -196,15 +237,25 @@ function Sources({ r }: { r: Report }) {
       <section className="panel">
         <span className="eyebrow">Study provenance</span>
         <h2>Observations and inventory</h2>
-        <p>{p.description}</p>
+        <p>{p.title}</p>
         <p>
-          {r.positives} positive candidates and {r.samples - r.positives}{" "}
-          controls across {r.block_count} occupied spatial blocks. Each map cell
-          represents {r.pixel_m} m.
+          From {r.observations.raw_reports} records, {r.observations.unmatched}{" "}
+          lacked an exact ward and zone match and{" "}
+          {r.observations.excluded_status_matched} matched records had excluded
+          statuses. Filings may describe the same incident. Filing dates can
+          differ from flood dates.
         </p>
         <p>
-          {p.ward_vintage}. Coverage and exposure refer to the mapped pilot
-          extent.
+          One label per active ward-month. A positive requires a qualifying
+          waterlogging filing. Zero means none recorded. No AI labels or
+          inferred dry locations. {r.skipped} ward-months excluded for missing
+          predictors.
+        </p>
+        <p>
+          Radar and optical features use prior observations on a 30 m grid,
+          aggregated by ward. April optical imagery supplies September and
+          October. December uses 14 Nov radar, 23 Nov optical and preliminary
+          November rain. Monthly products have publication delays.
         </p>
         <h3>Source catalogue</h3>
         {p.sources.map((s) => (
@@ -224,15 +275,23 @@ function Sources({ r }: { r: Report }) {
         <span className="eyebrow">GIS exports</span>
         <h2>Download study outputs</h2>
         <p>
-          Open the probability raster and vector layers together in QGIS. The
-          raster includes a second band for between-fold disagreement.
+          Each raster cell carries its ward’s score and between-fold standard
+          deviation. Infrastructure counts cover selected OSM features within
+          top-fifth wards. They measure co-location only. News reports provide
+          context and never enter model fitting.
         </p>
         {[
-          ["susceptibility.tif", "Susceptibility and disagreement", "GeoTIFF"],
-          ["exposed_roads.geojson", "High-zone road segments", "GeoJSON"],
+          ["reports.csv", "Complaint IDs, dates and exclusions", "CSV"],
+          ["ward_months.csv", "Portal activity and labels", "CSV"],
+          ["training.csv", "Observed predictors and labels", "CSV"],
+          ["november.csv", "November holdout predictions", "CSV"],
+          ["december.csv", "December ward scores", "CSV"],
+          ["sources.json", "Scenes, queries and checksums", "JSON"],
+          ["susceptibility.tif", "Ward scores and disagreement", "GeoTIFF"],
+          ["exposed_roads.geojson", "Priority ward road segments", "GeoJSON"],
           ["exposed_buildings.geojson", "Intersecting buildings", "GeoJSON"],
-          ["wards.geojson", "Ward exposure summary", "GeoJSON"],
-          ["inventory.geojson", "Training inventory", "GeoJSON"],
+          ["wards.geojson", "Ward scores and reports", "GeoJSON"],
+          ["inventory.geojson", "Monthly filing counts", "GeoJSON"],
           ["report.json", "Metrics and provenance", "JSON"],
         ].map(([f, l, t]) => (
           <a className="download" href={file(r, f)} download={f} key={f}>
@@ -304,18 +363,18 @@ function App() {
                 </span>
                 <h1>
                   {page === "Map explorer"
-                    ? "Urban flood susceptibility"
+                    ? "Urban flood & waterlogging reports"
                     : page === "Model evaluation"
                       ? "Model evaluation"
                       : "Sources & exports"}
                 </h1>
                 <p>
-                  {r.provenance.region} <span> / </span> {r.pixel_m} m study
-                  grid
+                  {r.provenance.region} <span> / </span> Ward-level screening ·
+                  December 2026
                 </p>
               </div>
               <div className="event">
-                <span>Observation date</span>
+                <span>Archive through</span>
                 <strong>
                   {new Date(
                     r.provenance.event + "T00:00:00Z",

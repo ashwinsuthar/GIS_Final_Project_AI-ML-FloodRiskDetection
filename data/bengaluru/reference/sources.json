@@ -1,0 +1,32 @@
+{
+  "wards": {
+    "url": "https://raw.githubusercontent.com/urbanmorph/notf/4962a36a8ea106bacc1187c7a551a6bbf126ac89/website/public/assets/data/boundaries/bengaluru-wards.geojson",
+    "sha256": "bd1589f432d6335e68e3d52cfab291ace26965ded4610df1bc3d96bf5e9e7b2c",
+    "count": 369,
+    "file_sha256": "d373b118cf9c18cbdf722b04f26d5e30201773b59ac370c2be8919a670f655fe"
+  },
+  "waterways": {
+    "query": "[out:json][timeout:160][date:\"2026-08-31T00:00:00Z\"];way[\"waterway\"~\"^(drain|canal|stream|river|ditch)$\"](12.82,77.44,13.16,77.80);out geom;",
+    "endpoint": "https://overpass-api.de/api/interpreter",
+    "date": "2026-08-31",
+    "ways": 2273,
+    "response_sha256": "d08263a0b87b2a0b9ac29060a70a5cfc56a259b2257c3fee804a6b2d9122858b",
+    "file_sha256": "657575773bce3769433ff831cc2aac02d3ce9269e6b5d1207beb686f2150f555"
+  },
+  "roads": {
+    "query": "[out:json][timeout:160][date:\"2026-12-01T00:00:00Z\"];way[\"highway\"~\"^(motorway|trunk|primary|secondary)(_link)?$\"](12.82,77.44,13.16,77.80);out geom;",
+    "endpoint": "https://overpass-api.de/api/interpreter",
+    "date": "2026-12-01",
+    "ways": 7611,
+    "response_sha256": "d9d68e29a65cdde5cc11823ccd4c97ca8bdcdcdd060a59a24be8065382e78be9",
+    "file_sha256": "0720221a9b7eda0a04cf49829de5e6a31e4c23e3c9fc5e7f24ad18fa929e83b7"
+  },
+  "buildings": {
+    "query": "[out:json][timeout:160][date:\"2026-12-01T00:00:00Z\"];way[\"building\"~\"^(school|hospital|university|college|kindergarten|public|civic|government)$\"](12.82,77.44,13.16,77.80);out geom;",
+    "endpoint": "https://overpass-api.de/api/interpreter",
+    "date": "2026-12-01",
+    "ways": 1439,
+    "response_sha256": "21a5cec2ca59716f23988b70926a779839ca2069d9856285f331164792229051",
+    "file_sha256": "a0072bdd4d351c76a9fa19947551a97027028a7e97a8a48616a617b2c24903c5"
+  }
+}

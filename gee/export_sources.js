@@ -1,6 +1,6 @@
-// Earth Engine Code Editor alternative to the bundled Planetary Computer pilot.
-// Export to a separate input folder: GRD and SRTM use different processing products.
-var aoi = ee.Geometry.Rectangle([77.641, 12.916, 77.691, 12.95], null, false);
+// Earth Engine Code Editor visual cross-check for the December 2026 screening inputs.
+// Export to a separate input folder: GRD is distinct from the RTC training product.
+var aoi = ee.Geometry.Rectangle([77.44, 12.82, 77.80, 13.16], null, false);
 var crs = "EPSG:32643";
 var grid = [30, 0, 0, 0, -30, 0];
 var s1 = ee
@@ -18,24 +18,17 @@ function scene(date) {
 function power(image, band) {
   return ee.Image(10).pow(image.select(band).divide(10));
 }
-var before = scene("2022-08-12");
+var before = scene("2026-11-14");
 var optSet = ee
   .ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
   .filterBounds(aoi)
-  .filterDate("2022-08-16", "2022-08-17")
+  .filterDate("2026-11-23", "2026-11-24")
   .filter(ee.Filter.eq("MGRS_TILE", "43PGQ"));
 print("Optical acquisitions", optSet.size());
 var optical = optSet.mosaic();
 var bands = {
   vv: power(before, "VV"),
   vh: power(before, "VH"),
-  event_vv: power(scene("2022-09-05"), "VV"),
-  recovery_vv: power(scene("2022-09-17"), "VV"),
-  dem: ee.Image("USGS/SRTMGL1_003").select("elevation"),
-  rain_7d: ee
-    .ImageCollection("UCSB-CHG/CHIRPS/DAILY")
-    .filterDate("2022-08-29", "2022-09-05")
-    .sum(),
   SCL: optical.select("SCL"),
 };
 ["B03", "B04", "B08", "B11"].forEach(function (name) {
@@ -57,15 +50,15 @@ Object.keys(bands).forEach(function (name) {
     formatOptions: { noData: -9999, cloudOptimized: true },
   });
 });
-Map.centerObject(aoi, 13);
+Map.centerObject(aoi, 10);
 Map.addLayer(
   optical,
   { bands: ["B4", "B3", "B2"], min: 0, max: 3000 },
-  "Pre-event optical",
+  "November optical",
 );
 Map.addLayer(
-  scene("2022-09-05").select("VV"),
+  before.select("VV"),
   { min: -24, max: 0 },
-  "Event VV (dB)",
+  "November VV (dB)",
   false,
 );

@@ -1,0 +1,8 @@
+{
+  "source": {
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/prelim/monthly/global/tifs/chirps-v3.0.2026.11.tif",
+    "units": "mm",
+    "preliminary": true
+  },
+  "sha256": "3c08e846e0d0314cb7f1e3f77b8a3b98d25be6b1c880f1d285d2734597a12cef"
+}

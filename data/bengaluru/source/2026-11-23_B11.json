@@ -1,0 +1,19 @@
+{
+  "source": {
+    "date": "2026-11-23",
+    "item": "S2C_MSIL2A_20261123T051121_R019_T43PGQ_20261123T095510",
+    "collection": "sentinel-2-l2a",
+    "band": "B11",
+    "asset": "https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/43/P/GQ/2026/11/23/S2C_MSIL2A_20261123T051121_N0513_R019_T43PGQ_20261123T095510.SAFE/GRANULE/L2A_T43PGQ_A011572_20261123T052047/IMG_DATA/R20m/T43PGQ_20261123T051121_B11_20m.tif",
+    "metadata": [
+      {
+        "scale": 0.0001,
+        "nodata": 0,
+        "offset": -0.1,
+        "data_type": "uint16",
+        "spatial_resolution": 20
+      }
+    ]
+  },
+  "sha256": "290f89fde16d79116348f501376ccd523abf4c8aafab78616fd03f617e601cd2"
+}

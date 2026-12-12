@@ -1,0 +1,17 @@
+{
+  "source": {
+    "date": "2026-08-22",
+    "item": "S1D_IW_GRDH_1SDV_20260822T003931_20260822T003956_004231_007C51_rtc",
+    "collection": "sentinel-1-rtc",
+    "band": "vh",
+    "asset": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2026/8/22/IW/DV/S1D_IW_GRDH_1SDV_20260822T003931_20260822T003956_004231_007C51_E3A9/measurement/iw-vh.rtc.tiff",
+    "metadata": [
+      {
+        "nodata": -32768,
+        "data_type": "float32",
+        "spatial_resolution": 10
+      }
+    ]
+  },
+  "sha256": "79e64cfe6fbc9c08115c625fd9d1d5bd489cda05ef7c8e29beb6702aff634f8a"
+}

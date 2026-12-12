@@ -1,0 +1,3093 @@
+{
+  "A Adugodi": [
+    {
+      "id": "21283764",
+      "date": "2026-10-17",
+      "status": "Registered"
+    },
+    {
+      "id": "21263005",
+      "date": "2026-09-21",
+      "status": "Closed"
+    },
+    {
+      "id": "21258282",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258315",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21250343",
+      "date": "2026-09-03",
+      "status": "Registered"
+    }
+  ],
+  "A Narayanapura": [
+    {
+      "id": "21316136",
+      "date": "2026-11-26",
+      "status": "Closed"
+    },
+    {
+      "id": "21313965",
+      "date": "2026-11-24",
+      "status": "Closed"
+    },
+    {
+      "id": "21277792",
+      "date": "2026-10-09",
+      "status": "Closed"
+    },
+    {
+      "id": "21274183",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21269836",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Abbigere": [
+    {
+      "id": "21270052",
+      "date": "2026-10-01",
+      "status": "Closed"
+    }
+  ],
+  "Adi Chunchanagiri Ward": [
+    {
+      "id": "21283985",
+      "date": "2026-10-18",
+      "status": "Closed"
+    }
+  ],
+  "Aerocity": [
+    {
+      "id": "21269732",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269749",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269761",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269114",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Agara": [
+    {
+      "id": "21268953",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21262957",
+      "date": "2026-09-21",
+      "status": "Registered"
+    }
+  ],
+  "Agaram": [
+    {
+      "id": "21274363",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21258389",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Amruthahalli": [
+    {
+      "id": "21274395",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21268242",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21268311",
+      "date": "2026-09-29",
+      "status": "Closed"
+    }
+  ],
+  "Anandapura": [
+    {
+      "id": "21271871",
+      "date": "2026-10-02",
+      "status": "Registered"
+    },
+    {
+      "id": "21260706",
+      "date": "2026-09-19",
+      "status": "Registered"
+    },
+    {
+      "id": "21255817",
+      "date": "2026-09-10",
+      "status": "Registered"
+    }
+  ],
+  "Andrahalli": [
+    {
+      "id": "21283320",
+      "date": "2026-10-17",
+      "status": "Closed"
+    }
+  ],
+  "Anjanapura": [
+    {
+      "id": "21299372",
+      "date": "2026-11-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21283887",
+      "date": "2026-10-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21271143",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21268383",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21250088",
+      "date": "2026-09-03",
+      "status": "Closed"
+    }
+  ],
+  "Arakere": [
+    {
+      "id": "21269415",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Ashokanagar": [
+    {
+      "id": "21308288",
+      "date": "2026-11-16",
+      "status": "Closed"
+    },
+    {
+      "id": "21287173",
+      "date": "2026-10-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21275320",
+      "date": "2026-10-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21274279",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274626",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21270309",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21269816",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21265893",
+      "date": "2026-09-25",
+      "status": "Closed"
+    }
+  ],
+  "Ashwath Nagar": [
+    {
+      "id": "21270314",
+      "date": "2026-10-01",
+      "status": "Closed"
+    }
+  ],
+  "Austin Town": [
+    {
+      "id": "21304310",
+      "date": "2026-11-11",
+      "status": "Closed"
+    }
+  ],
+  "Babusab Palya": [
+    {
+      "id": "21310324",
+      "date": "2026-11-18",
+      "status": "Registered"
+    },
+    {
+      "id": "21263052",
+      "date": "2026-09-22",
+      "status": "Registered"
+    }
+  ],
+  "Bagalagunte": [
+    {
+      "id": "21287131",
+      "date": "2026-10-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21273408",
+      "date": "2026-10-04",
+      "status": "Closed"
+    }
+  ],
+  "Banaswadi": [
+    {
+      "id": "21299498",
+      "date": "2026-11-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21287508",
+      "date": "2026-10-23",
+      "status": "Closed"
+    },
+    {
+      "id": "21270264",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21262767",
+      "date": "2026-09-21",
+      "status": "Closed"
+    }
+  ],
+  "Bandepalya": [
+    {
+      "id": "21290905",
+      "date": "2026-10-26",
+      "status": "Registered"
+    },
+    {
+      "id": "21288459",
+      "date": "2026-10-24",
+      "status": "Registered"
+    },
+    {
+      "id": "21288099",
+      "date": "2026-10-23",
+      "status": "Registered"
+    }
+  ],
+  "Bangarappa Nagara": [
+    {
+      "id": "21302665",
+      "date": "2026-11-09",
+      "status": "Registered"
+    },
+    {
+      "id": "21270316",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21268172",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21263095",
+      "date": "2026-09-22",
+      "status": "Closed"
+    }
+  ],
+  "Basavanapura": [
+    {
+      "id": "21320966",
+      "date": "2026-12-04",
+      "status": "Registered"
+    },
+    {
+      "id": "21270074",
+      "date": "2026-10-01",
+      "status": "Registered"
+    },
+    {
+      "id": "21269726",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21267891",
+      "date": "2026-09-28",
+      "status": "Registered"
+    }
+  ],
+  "Beguru": [
+    {
+      "id": "21274751",
+      "date": "2026-10-06",
+      "status": "Closed"
+    }
+  ],
+  "Belathur": [
+    {
+      "id": "21315188",
+      "date": "2026-11-25",
+      "status": "Registered"
+    }
+  ],
+  "Bharathi Nagar": [
+    {
+      "id": "21287911",
+      "date": "2026-10-23",
+      "status": "Closed"
+    }
+  ],
+  "Bhattarahalli": [
+    {
+      "id": "21250590",
+      "date": "2026-09-04",
+      "status": "ReOpen"
+    }
+  ],
+  "Bheereshwara Nagar": [
+    {
+      "id": "21309765",
+      "date": "2026-11-18",
+      "status": "Registered"
+    }
+  ],
+  "Bhoopasandra": [
+    {
+      "id": "21271074",
+      "date": "2026-10-01",
+      "status": "Closed"
+    }
+  ],
+  "Bilekahalli": [
+    {
+      "id": "21283828",
+      "date": "2026-10-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21283813",
+      "date": "2026-10-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21275769",
+      "date": "2026-10-07",
+      "status": "Closed"
+    },
+    {
+      "id": "21258381",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Byatarayanapura": [
+    {
+      "id": "21294757",
+      "date": "2026-10-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21287046",
+      "date": "2026-10-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21287043",
+      "date": "2026-10-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21270008",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21269778",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269940",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21262815",
+      "date": "2026-09-21",
+      "status": "Closed"
+    },
+    {
+      "id": "21258401",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Byrasandra": [
+    {
+      "id": "21284262",
+      "date": "2026-10-18",
+      "status": "Registered"
+    },
+    {
+      "id": "21282493",
+      "date": "2026-10-15",
+      "status": "Closed"
+    }
+  ],
+  "Byrathi": [
+    {
+      "id": "21315828",
+      "date": "2026-11-26",
+      "status": "Closed"
+    },
+    {
+      "id": "21303236",
+      "date": "2026-11-09",
+      "status": "Closed"
+    },
+    {
+      "id": "21277249",
+      "date": "2026-10-08",
+      "status": "Closed"
+    },
+    {
+      "id": "21270302",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21269844",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Chandra Layout": [
+    {
+      "id": "21268533",
+      "date": "2026-09-29",
+      "status": "Closed"
+    }
+  ],
+  "Chellakere": [
+    {
+      "id": "21301168",
+      "date": "2026-11-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21280688",
+      "date": "2026-10-13",
+      "status": "Registered"
+    },
+    {
+      "id": "21277034",
+      "date": "2026-10-08",
+      "status": "Registered"
+    },
+    {
+      "id": "21274349",
+      "date": "2026-10-05",
+      "status": "Registered"
+    },
+    {
+      "id": "21259214",
+      "date": "2026-09-17",
+      "status": "Registered"
+    }
+  ],
+  "Chickpete": [
+    {
+      "id": "21299160",
+      "date": "2026-11-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21290557",
+      "date": "2026-10-26",
+      "status": "Closed"
+    },
+    {
+      "id": "21287081",
+      "date": "2026-10-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21274259",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274217",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274305",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21269827",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21263404",
+      "date": "2026-09-22",
+      "status": "Closed"
+    }
+  ],
+  "Chokkasandra": [
+    {
+      "id": "21274197",
+      "date": "2026-10-05",
+      "status": "Closed"
+    }
+  ],
+  "Chowdeshwari ward": [
+    {
+      "id": "21274726",
+      "date": "2026-10-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21274744",
+      "date": "2026-10-06",
+      "status": "Closed"
+    }
+  ],
+  "Cottonpete": [
+    {
+      "id": "21287185",
+      "date": "2026-10-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21282480",
+      "date": "2026-10-15",
+      "status": "Closed"
+    }
+  ],
+  "Deepanjali Nagara": [
+    {
+      "id": "21287243",
+      "date": "2026-10-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21280071",
+      "date": "2026-10-12",
+      "status": "Closed"
+    }
+  ],
+  "Devarachikkanahalli": [
+    {
+      "id": "21287852",
+      "date": "2026-10-23",
+      "status": "Closed"
+    }
+  ],
+  "Devasandra": [
+    {
+      "id": "21263369",
+      "date": "2026-09-22",
+      "status": "Registered"
+    },
+    {
+      "id": "21262719",
+      "date": "2026-09-21",
+      "status": "Registered"
+    }
+  ],
+  "Dinnur": [
+    {
+      "id": "21271084",
+      "date": "2026-10-01",
+      "status": "Closed"
+    }
+  ],
+  "Dodda Bidarakallu": [
+    {
+      "id": "21282193",
+      "date": "2026-10-15",
+      "status": "Closed"
+    }
+  ],
+  "Dodda Nekkundi": [
+    {
+      "id": "21283040",
+      "date": "2026-10-16",
+      "status": "Closed"
+    },
+    {
+      "id": "21269826",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21260752",
+      "date": "2026-09-19",
+      "status": "Closed"
+    }
+  ],
+  "Doddabettahalli": [
+    {
+      "id": "21312636",
+      "date": "2026-11-21",
+      "status": "Closed"
+    },
+    {
+      "id": "21276774",
+      "date": "2026-10-08",
+      "status": "Closed"
+    },
+    {
+      "id": "21276240",
+      "date": "2026-10-07",
+      "status": "Closed"
+    }
+  ],
+  "Doddakammanahalli": [
+    {
+      "id": "21299138",
+      "date": "2026-11-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21268424",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21250399",
+      "date": "2026-09-03",
+      "status": "Closed"
+    }
+  ],
+  "Domluru": [
+    {
+      "id": "21258293",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Dooravaninagar": [
+    {
+      "id": "21262952",
+      "date": "2026-09-21",
+      "status": "Registered"
+    }
+  ],
+  "Doresanipalya": [
+    {
+      "id": "21283986",
+      "date": "2026-10-17",
+      "status": "Registered"
+    },
+    {
+      "id": "21258959",
+      "date": "2026-09-16",
+      "status": "Closed"
+    }
+  ],
+  "Ejipura": [
+    {
+      "id": "21296593",
+      "date": "2026-11-01",
+      "status": "Registered"
+    }
+  ],
+  "Freedom Fighter Ward": [
+    {
+      "id": "21274391",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274378",
+      "date": "2026-10-05",
+      "status": "Closed"
+    }
+  ],
+  "G.M Palya": [
+    {
+      "id": "21269877",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Gali Anjaneya Temple Ward": [
+    {
+      "id": "21268129",
+      "date": "2026-09-28",
+      "status": "Closed"
+    }
+  ],
+  "Ganganagar": [
+    {
+      "id": "21258416",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Garudachar Palya": [
+    {
+      "id": "21274748",
+      "date": "2026-10-06",
+      "status": "Closed"
+    }
+  ],
+  "Gopalpura": [
+    {
+      "id": "21284314",
+      "date": "2026-10-18",
+      "status": "Closed"
+    },
+    {
+      "id": "21274268",
+      "date": "2026-10-05",
+      "status": "Closed"
+    }
+  ],
+  "Goraguntepalya": [
+    {
+      "id": "21274367",
+      "date": "2026-10-05",
+      "status": "Registered"
+    },
+    {
+      "id": "21269874",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Gottigere": [
+    {
+      "id": "21301123",
+      "date": "2026-11-06",
+      "status": "Closed"
+    }
+  ],
+  "Gunjur": [
+    {
+      "id": "21296250",
+      "date": "2026-11-01",
+      "status": "Registered"
+    },
+    {
+      "id": "21283183",
+      "date": "2026-10-16",
+      "status": "Registered"
+    },
+    {
+      "id": "21275220",
+      "date": "2026-10-06",
+      "status": "Registered"
+    },
+    {
+      "id": "21271008",
+      "date": "2026-10-01",
+      "status": "Registered"
+    },
+    {
+      "id": "21271121",
+      "date": "2026-10-01",
+      "status": "Registered"
+    },
+    {
+      "id": "21269905",
+      "date": "2026-09-30",
+      "status": "Registered"
+    }
+  ],
+  "HBR Layout": [
+    {
+      "id": "21269731",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269768",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269858",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269852",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21262771",
+      "date": "2026-09-21",
+      "status": "Closed"
+    }
+  ],
+  "HMT Ward": [
+    {
+      "id": "21274746",
+      "date": "2026-10-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21274419",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21272214",
+      "date": "2026-10-03",
+      "status": "Registered"
+    },
+    {
+      "id": "21269864",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21268230",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21268529",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21264331",
+      "date": "2026-09-23",
+      "status": "Closed"
+    },
+    {
+      "id": "21260734",
+      "date": "2026-09-19",
+      "status": "Closed"
+    }
+  ],
+  "HSR Layout": [
+    {
+      "id": "21315244",
+      "date": "2026-11-25",
+      "status": "Registered"
+    },
+    {
+      "id": "21315193",
+      "date": "2026-11-25",
+      "status": "Registered"
+    },
+    {
+      "id": "21269261",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21259175",
+      "date": "2026-09-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21258590",
+      "date": "2026-09-16",
+      "status": "Closed"
+    },
+    {
+      "id": "21258287",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258374",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258343",
+      "date": "2026-09-15",
+      "status": "Registered"
+    },
+    {
+      "id": "21258373",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Halasuru": [
+    {
+      "id": "21274294",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21269650",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269799",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269804",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21258415",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Hennur": [
+    {
+      "id": "21311338",
+      "date": "2026-11-20",
+      "status": "Closed"
+    },
+    {
+      "id": "21274178",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274604",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274400",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21270060",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21270590",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21269898",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269961",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21268222",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21268702",
+      "date": "2026-09-29",
+      "status": "Closed"
+    }
+  ],
+  "Hombegowda Nagara": [
+    {
+      "id": "21282496",
+      "date": "2026-10-15",
+      "status": "Closed"
+    }
+  ],
+  "Hongasandra": [
+    {
+      "id": "21290730",
+      "date": "2026-10-26",
+      "status": "Registered"
+    }
+  ],
+  "Hoodi": [
+    {
+      "id": "21319222",
+      "date": "2026-12-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21315124",
+      "date": "2026-11-25",
+      "status": "Closed"
+    },
+    {
+      "id": "21309743",
+      "date": "2026-11-18",
+      "status": "Closed"
+    },
+    {
+      "id": "21259009",
+      "date": "2026-09-16",
+      "status": "Closed"
+    }
+  ],
+  "Horamavu": [
+    {
+      "id": "21314464",
+      "date": "2026-11-24",
+      "status": "Registered"
+    },
+    {
+      "id": "21289802",
+      "date": "2026-10-25",
+      "status": "Registered"
+    },
+    {
+      "id": "21274396",
+      "date": "2026-10-05",
+      "status": "Registered"
+    },
+    {
+      "id": "21272571",
+      "date": "2026-10-03",
+      "status": "Registered"
+    },
+    {
+      "id": "21270110",
+      "date": "2026-10-01",
+      "status": "Registered"
+    },
+    {
+      "id": "21269163",
+      "date": "2026-09-30",
+      "status": "Registered"
+    }
+  ],
+  "Hosahalli": [
+    {
+      "id": "21268809",
+      "date": "2026-09-29",
+      "status": "Closed"
+    }
+  ],
+  "Hoysala Nagara East": [
+    {
+      "id": "21284001",
+      "date": "2026-10-18",
+      "status": "Registered"
+    }
+  ],
+  "Hulimavu": [
+    {
+      "id": "21284896",
+      "date": "2026-10-19",
+      "status": "Registered"
+    },
+    {
+      "id": "21270279",
+      "date": "2026-10-01",
+      "status": "Closed"
+    }
+  ],
+  "Iblur": [
+    {
+      "id": "21299611",
+      "date": "2026-11-04",
+      "status": "Registered"
+    }
+  ],
+  "Indiranagar": [
+    {
+      "id": "21274993",
+      "date": "2026-10-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21274266",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21259017",
+      "date": "2026-09-16",
+      "status": "Closed"
+    }
+  ],
+  "J.P Nagar": [
+    {
+      "id": "21289470",
+      "date": "2026-10-25",
+      "status": "ReOpen"
+    },
+    {
+      "id": "21258314",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258361",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258407",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "J.P PARK": [
+    {
+      "id": "21319124",
+      "date": "2026-12-01",
+      "status": "Registered"
+    }
+  ],
+  "JJR Nagara": [
+    {
+      "id": "21286306",
+      "date": "2026-10-21",
+      "status": "Closed"
+    }
+  ],
+  "Jakkasandra": [
+    {
+      "id": "21314494",
+      "date": "2026-11-24",
+      "status": "Registered"
+    },
+    {
+      "id": "21297352",
+      "date": "2026-11-02",
+      "status": "Registered"
+    },
+    {
+      "id": "21264406",
+      "date": "2026-09-23",
+      "status": "Closed"
+    },
+    {
+      "id": "21258803",
+      "date": "2026-09-16",
+      "status": "Closed"
+    }
+  ],
+  "Jakkur": [
+    {
+      "id": "21293983",
+      "date": "2026-10-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21282883",
+      "date": "2026-10-16",
+      "status": "Closed"
+    },
+    {
+      "id": "21282540",
+      "date": "2026-10-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21277499",
+      "date": "2026-10-09",
+      "status": "Closed"
+    },
+    {
+      "id": "21274361",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21271257",
+      "date": "2026-10-02",
+      "status": "Closed"
+    },
+    {
+      "id": "21270548",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21269773",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21268304",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21267232",
+      "date": "2026-09-27",
+      "status": "Closed"
+    },
+    {
+      "id": "21262609",
+      "date": "2026-09-21",
+      "status": "Closed"
+    },
+    {
+      "id": "21250446",
+      "date": "2026-09-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21250460",
+      "date": "2026-09-04",
+      "status": "Closed"
+    }
+  ],
+  "Jalahalli": [
+    {
+      "id": "21274479",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21269831",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Jaraganahalli": [
+    {
+      "id": "21309763",
+      "date": "2026-11-18",
+      "status": "Registered"
+    }
+  ],
+  "Jaya Chamarajendra Nagara": [
+    {
+      "id": "21282810",
+      "date": "2026-10-16",
+      "status": "Closed"
+    },
+    {
+      "id": "21282816",
+      "date": "2026-10-16",
+      "status": "Closed"
+    },
+    {
+      "id": "21282046",
+      "date": "2026-10-15",
+      "status": "Closed"
+    }
+  ],
+  "Jayamahal": [
+    {
+      "id": "21282461",
+      "date": "2026-10-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21274631",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274374",
+      "date": "2026-10-05",
+      "status": "Closed"
+    }
+  ],
+  "Jeevan Bhimanagar": [
+    {
+      "id": "21315700",
+      "date": "2026-11-26",
+      "status": "Closed"
+    },
+    {
+      "id": "21301794",
+      "date": "2026-11-07",
+      "status": "Closed"
+    },
+    {
+      "id": "21301177",
+      "date": "2026-11-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21269764",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Jogpalya": [
+    {
+      "id": "21301190",
+      "date": "2026-11-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21274284",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21269835",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "K Chennasandra": [
+    {
+      "id": "21321230",
+      "date": "2026-12-04",
+      "status": "Registered"
+    }
+  ],
+  "K Kamaraj Ward": [
+    {
+      "id": "21287935",
+      "date": "2026-10-23",
+      "status": "Closed"
+    }
+  ],
+  "K Narayanapura": [
+    {
+      "id": "21315715",
+      "date": "2026-11-26",
+      "status": "Registered"
+    },
+    {
+      "id": "21292575",
+      "date": "2026-10-28",
+      "status": "Registered"
+    },
+    {
+      "id": "21270131",
+      "date": "2026-10-01",
+      "status": "Registered"
+    },
+    {
+      "id": "21270054",
+      "date": "2026-10-01",
+      "status": "Registered"
+    },
+    {
+      "id": "21270478",
+      "date": "2026-10-01",
+      "status": "Registered"
+    },
+    {
+      "id": "21269793",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269869",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269870",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269923",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269821",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269808",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269824",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21262947",
+      "date": "2026-09-21",
+      "status": "Registered"
+    }
+  ],
+  "K.R Pura": [
+    {
+      "id": "21274189",
+      "date": "2026-10-05",
+      "status": "Registered"
+    }
+  ],
+  "K.S. Nissar Ahmed Ward": [
+    {
+      "id": "21301234",
+      "date": "2026-11-06",
+      "status": "Registered"
+    },
+    {
+      "id": "21274990",
+      "date": "2026-10-06",
+      "status": "Registered"
+    },
+    {
+      "id": "21275111",
+      "date": "2026-10-06",
+      "status": "Registered"
+    }
+  ],
+  "Kacharakanahalli": [
+    {
+      "id": "21269742",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269839",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Kadugodi": [
+    {
+      "id": "21301140",
+      "date": "2026-11-06",
+      "status": "Registered"
+    }
+  ],
+  "Kaggadasapura": [
+    {
+      "id": "21269886",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Kalkere": [
+    {
+      "id": "21310576",
+      "date": "2026-11-19",
+      "status": "Registered"
+    },
+    {
+      "id": "21301118",
+      "date": "2026-11-06",
+      "status": "Registered"
+    },
+    {
+      "id": "21275127",
+      "date": "2026-10-06",
+      "status": "Registered"
+    },
+    {
+      "id": "21262385",
+      "date": "2026-09-21",
+      "status": "Registered"
+    }
+  ],
+  "Kalyan Nagar": [
+    {
+      "id": "21294797",
+      "date": "2026-10-30",
+      "status": "Closed"
+    }
+  ],
+  "Kasavanahalli": [
+    {
+      "id": "21289854",
+      "date": "2026-10-25",
+      "status": "Closed"
+    },
+    {
+      "id": "21270341",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21269629",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21267679",
+      "date": "2026-09-28",
+      "status": "Closed"
+    },
+    {
+      "id": "21259325",
+      "date": "2026-09-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21259294",
+      "date": "2026-09-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21259286",
+      "date": "2026-09-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21259278",
+      "date": "2026-09-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21259267",
+      "date": "2026-09-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21259262",
+      "date": "2026-09-17",
+      "status": "Closed"
+    }
+  ],
+  "Kasturi Nagar": [
+    {
+      "id": "21301134",
+      "date": "2026-11-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21263100",
+      "date": "2026-09-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21262725",
+      "date": "2026-09-21",
+      "status": "Closed"
+    }
+  ],
+  "Kaveri Nagara": [
+    {
+      "id": "21270542",
+      "date": "2026-10-01",
+      "status": "Registered"
+    },
+    {
+      "id": "21269900",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269823",
+      "date": "2026-09-30",
+      "status": "Registered"
+    }
+  ],
+  "Kempapura": [
+    {
+      "id": "21304610",
+      "date": "2026-11-11",
+      "status": "Closed"
+    },
+    {
+      "id": "21301593",
+      "date": "2026-11-07",
+      "status": "Closed"
+    },
+    {
+      "id": "21300318",
+      "date": "2026-11-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274263",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274623",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274407",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21273278",
+      "date": "2026-10-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21271242",
+      "date": "2026-10-02",
+      "status": "Closed"
+    }
+  ],
+  "Kengeri": [
+    {
+      "id": "21270044",
+      "date": "2026-10-01",
+      "status": "Closed"
+    }
+  ],
+  "Kengeri Kote ward": [
+    {
+      "id": "21285280",
+      "date": "2026-10-19",
+      "status": "ReOpen"
+    },
+    {
+      "id": "21269917",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Kodigehalli": [
+    {
+      "id": "21300468",
+      "date": "2026-11-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21276435",
+      "date": "2026-10-07",
+      "status": "Closed"
+    },
+    {
+      "id": "21268525",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21262796",
+      "date": "2026-09-21",
+      "status": "Closed"
+    },
+    {
+      "id": "21258518",
+      "date": "2026-09-16",
+      "status": "Closed"
+    }
+  ],
+  "Kodihalli": [
+    {
+      "id": "21274236",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21269686",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269708",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Kogilu": [
+    {
+      "id": "21304256",
+      "date": "2026-11-11",
+      "status": "Closed"
+    },
+    {
+      "id": "21304030",
+      "date": "2026-11-11",
+      "status": "Closed"
+    },
+    {
+      "id": "21304761",
+      "date": "2026-11-11",
+      "status": "ReOpen"
+    },
+    {
+      "id": "21294730",
+      "date": "2026-10-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21283531",
+      "date": "2026-10-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21274655",
+      "date": "2026-10-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21274656",
+      "date": "2026-10-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21274955",
+      "date": "2026-10-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21270179",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21270527",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21269149",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21270005",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21250443",
+      "date": "2026-09-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21250454",
+      "date": "2026-09-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21250458",
+      "date": "2026-09-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21250691",
+      "date": "2026-09-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21250700",
+      "date": "2026-09-04",
+      "status": "Closed"
+    }
+  ],
+  "Konanakunte": [
+    {
+      "id": "21264512",
+      "date": "2026-09-23",
+      "status": "Closed"
+    }
+  ],
+  "Konena Agrahara": [
+    {
+      "id": "21269734",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269735",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Kormangala East": [
+    {
+      "id": "21291726",
+      "date": "2026-10-27",
+      "status": "Registered"
+    },
+    {
+      "id": "21280192",
+      "date": "2026-10-12",
+      "status": "Registered"
+    },
+    {
+      "id": "21264411",
+      "date": "2026-09-23",
+      "status": "Closed"
+    }
+  ],
+  "Kormangala West": [
+    {
+      "id": "21316675",
+      "date": "2026-11-27",
+      "status": "Registered"
+    },
+    {
+      "id": "21287165",
+      "date": "2026-10-22",
+      "status": "Registered"
+    },
+    {
+      "id": "21283762",
+      "date": "2026-10-17",
+      "status": "Registered"
+    },
+    {
+      "id": "21283763",
+      "date": "2026-10-17",
+      "status": "Registered"
+    },
+    {
+      "id": "21268226",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21258305",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258409",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258406",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258404",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Kottegepalya": [
+    {
+      "id": "21269127",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Kotthur": [
+    {
+      "id": "21274607",
+      "date": "2026-10-05",
+      "status": "ReOpen"
+    },
+    {
+      "id": "21263007",
+      "date": "2026-09-21",
+      "status": "Registered"
+    }
+  ],
+  "Krishnadevaraya ward": [
+    {
+      "id": "21309716",
+      "date": "2026-11-18",
+      "status": "Closed"
+    },
+    {
+      "id": "21309714",
+      "date": "2026-11-18",
+      "status": "Closed"
+    },
+    {
+      "id": "21268231",
+      "date": "2026-09-29",
+      "status": "Closed"
+    }
+  ],
+  "Krishnaiahnapalya": [
+    {
+      "id": "21274211",
+      "date": "2026-10-05",
+      "status": "Closed"
+    }
+  ],
+  "Kudlu": [
+    {
+      "id": "21300430",
+      "date": "2026-11-06",
+      "status": "Registered"
+    },
+    {
+      "id": "21248930",
+      "date": "2026-09-02",
+      "status": "Closed"
+    }
+  ],
+  "Kundalahalli": [
+    {
+      "id": "21301880",
+      "date": "2026-11-07",
+      "status": "Closed"
+    },
+    {
+      "id": "21300297",
+      "date": "2026-11-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21293136",
+      "date": "2026-10-28",
+      "status": "Closed"
+    },
+    {
+      "id": "21287159",
+      "date": "2026-10-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21285810",
+      "date": "2026-10-20",
+      "status": "Closed"
+    },
+    {
+      "id": "21282038",
+      "date": "2026-10-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21282488",
+      "date": "2026-10-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21280565",
+      "date": "2026-10-13",
+      "status": "Closed"
+    },
+    {
+      "id": "21275449",
+      "date": "2026-10-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21273236",
+      "date": "2026-10-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21269802",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269842",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21262962",
+      "date": "2026-09-21",
+      "status": "Closed"
+    }
+  ],
+  "Kuvempunagara": [
+    {
+      "id": "21274643",
+      "date": "2026-10-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21258302",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "L.B Shastri Nagar": [
+    {
+      "id": "21270287",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21270290",
+      "date": "2026-10-01",
+      "status": "Closed"
+    }
+  ],
+  "Lakkasandra": [
+    {
+      "id": "21314459",
+      "date": "2026-11-24",
+      "status": "Registered"
+    },
+    {
+      "id": "21268258",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21258411",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Lakshmi Devi Nagar": [
+    {
+      "id": "21282527",
+      "date": "2026-10-15",
+      "status": "Registered"
+    }
+  ],
+  "Lingarajpura": [
+    {
+      "id": "21315176",
+      "date": "2026-11-25",
+      "status": "Registered"
+    },
+    {
+      "id": "21268104",
+      "date": "2026-09-28",
+      "status": "Closed"
+    }
+  ],
+  "Madiwala": [
+    {
+      "id": "21287164",
+      "date": "2026-10-22",
+      "status": "Closed"
+    }
+  ],
+  "Mahadevapura": [
+    {
+      "id": "21309355",
+      "date": "2026-11-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21301147",
+      "date": "2026-11-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21274226",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21267973",
+      "date": "2026-09-28",
+      "status": "Closed"
+    },
+    {
+      "id": "21262946",
+      "date": "2026-09-21",
+      "status": "Closed"
+    }
+  ],
+  "Mallathahalli": [
+    {
+      "id": "21271475",
+      "date": "2026-10-02",
+      "status": "Closed"
+    }
+  ],
+  "Marathahalli": [
+    {
+      "id": "21283626",
+      "date": "2026-10-17",
+      "status": "Registered"
+    },
+    {
+      "id": "21274628",
+      "date": "2026-10-05",
+      "status": "Registered"
+    },
+    {
+      "id": "21269743",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269720",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21267933",
+      "date": "2026-09-28",
+      "status": "Registered"
+    }
+  ],
+  "Maruthi Seva Nagara": [
+    {
+      "id": "21270077",
+      "date": "2026-10-01",
+      "status": "Closed"
+    }
+  ],
+  "Munnenkolalu": [
+    {
+      "id": "21301120",
+      "date": "2026-11-06",
+      "status": "Registered"
+    },
+    {
+      "id": "21299055",
+      "date": "2026-11-04",
+      "status": "Registered"
+    },
+    {
+      "id": "21287178",
+      "date": "2026-10-22",
+      "status": "Registered"
+    },
+    {
+      "id": "21284358",
+      "date": "2026-10-18",
+      "status": "Registered"
+    },
+    {
+      "id": "21269701",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269710",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269810",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21267992",
+      "date": "2026-09-28",
+      "status": "Registered"
+    },
+    {
+      "id": "21267995",
+      "date": "2026-09-28",
+      "status": "Registered"
+    },
+    {
+      "id": "21268009",
+      "date": "2026-09-28",
+      "status": "Registered"
+    },
+    {
+      "id": "21261679",
+      "date": "2026-09-20",
+      "status": "Registered"
+    },
+    {
+      "id": "21257333",
+      "date": "2026-09-13",
+      "status": "Registered"
+    }
+  ],
+  "N.S Palya": [
+    {
+      "id": "21297229",
+      "date": "2026-11-02",
+      "status": "Closed"
+    },
+    {
+      "id": "21296310",
+      "date": "2026-11-01",
+      "status": "ReOpen"
+    },
+    {
+      "id": "21269276",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Nada prabhu Kempegowda Nagara": [
+    {
+      "id": "21284749",
+      "date": "2026-10-19",
+      "status": "Closed"
+    },
+    {
+      "id": "21259138",
+      "date": "2026-09-17",
+      "status": "Closed"
+    }
+  ],
+  "Naganathapura": [
+    {
+      "id": "21284324",
+      "date": "2026-10-18",
+      "status": "Closed"
+    }
+  ],
+  "Nagasandra": [
+    {
+      "id": "21270285",
+      "date": "2026-10-01",
+      "status": "Closed"
+    }
+  ],
+  "Nagavara": [
+    {
+      "id": "21283251",
+      "date": "2026-10-16",
+      "status": "Closed"
+    },
+    {
+      "id": "21269928",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21250777",
+      "date": "2026-09-04",
+      "status": "Closed"
+    }
+  ],
+  "National Games Village": [
+    {
+      "id": "21314450",
+      "date": "2026-11-24",
+      "status": "Registered"
+    }
+  ],
+  "Nehru Nagar": [
+    {
+      "id": "21301127",
+      "date": "2026-11-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21282474",
+      "date": "2026-10-15",
+      "status": "Closed"
+    }
+  ],
+  "Nelagadaranahalli": [
+    {
+      "id": "21278616",
+      "date": "2026-10-10",
+      "status": "Closed"
+    }
+  ],
+  "New Tavarekere": [
+    {
+      "id": "21283569",
+      "date": "2026-10-17",
+      "status": "Registered"
+    }
+  ],
+  "New Thippasandra": [
+    {
+      "id": "21269854",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Nyayanga Badavane": [
+    {
+      "id": "21284163",
+      "date": "2026-10-18",
+      "status": "Closed"
+    }
+  ],
+  "Okalipuram": [
+    {
+      "id": "21265865",
+      "date": "2026-09-25",
+      "status": "Closed"
+    }
+  ],
+  "Old Guddadahalli": [
+    {
+      "id": "21262918",
+      "date": "2026-09-21",
+      "status": "Closed"
+    }
+  ],
+  "Padarayanapura": [
+    {
+      "id": "21258497",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Panathur": [
+    {
+      "id": "21300145",
+      "date": "2026-11-05",
+      "status": "Registered"
+    },
+    {
+      "id": "21283041",
+      "date": "2026-10-16",
+      "status": "Registered"
+    },
+    {
+      "id": "21283108",
+      "date": "2026-10-16",
+      "status": "Registered"
+    },
+    {
+      "id": "21275370",
+      "date": "2026-10-06",
+      "status": "Registered"
+    },
+    {
+      "id": "21269790",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269885",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269849",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21268473",
+      "date": "2026-09-29",
+      "status": "Registered"
+    },
+    {
+      "id": "21268039",
+      "date": "2026-09-28",
+      "status": "Registered"
+    },
+    {
+      "id": "21262203",
+      "date": "2026-09-21",
+      "status": "Registered"
+    },
+    {
+      "id": "21261899",
+      "date": "2026-09-20",
+      "status": "Registered"
+    }
+  ],
+  "Parvathi Nagar": [
+    {
+      "id": "21315148",
+      "date": "2026-11-25",
+      "status": "Registered"
+    },
+    {
+      "id": "21274325",
+      "date": "2026-10-05",
+      "status": "Registered"
+    }
+  ],
+  "Pattabhirama Nagara": [
+    {
+      "id": "21262752",
+      "date": "2026-09-21",
+      "status": "Registered"
+    }
+  ],
+  "Peenya": [
+    {
+      "id": "21274818",
+      "date": "2026-10-06",
+      "status": "Registered"
+    },
+    {
+      "id": "21268372",
+      "date": "2026-09-29",
+      "status": "Registered"
+    },
+    {
+      "id": "21266357",
+      "date": "2026-09-26",
+      "status": "Registered"
+    }
+  ],
+  "Puttenahalli": [
+    {
+      "id": "21251225",
+      "date": "2026-09-04",
+      "status": "In Progress"
+    }
+  ],
+  "R.T Nagar": [
+    {
+      "id": "21293106",
+      "date": "2026-10-28",
+      "status": "Closed"
+    },
+    {
+      "id": "21293104",
+      "date": "2026-10-28",
+      "status": "Closed"
+    }
+  ],
+  "RBI Layout": [
+    {
+      "id": "21259417",
+      "date": "2026-09-17",
+      "status": "Closed"
+    }
+  ],
+  "Rajamahal": [
+    {
+      "id": "21274208",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274637",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21262785",
+      "date": "2026-09-21",
+      "status": "Closed"
+    }
+  ],
+  "Rajarajeshwari Nagara": [
+    {
+      "id": "21256371",
+      "date": "2026-09-11",
+      "status": "Registered"
+    }
+  ],
+  "Rajeshwarinagar": [
+    {
+      "id": "21274213",
+      "date": "2026-10-05",
+      "status": "Registered"
+    }
+  ],
+  "Ramamurthy Nagara": [
+    {
+      "id": "21296538",
+      "date": "2026-11-01",
+      "status": "Registered"
+    }
+  ],
+  "S.G Palya": [
+    {
+      "id": "21282449",
+      "date": "2026-10-15",
+      "status": "Registered"
+    },
+    {
+      "id": "21282532",
+      "date": "2026-10-15",
+      "status": "Registered"
+    },
+    {
+      "id": "21259194",
+      "date": "2026-09-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21258417",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Sadashiva Nagara": [
+    {
+      "id": "21282467",
+      "date": "2026-10-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21274386",
+      "date": "2026-10-05",
+      "status": "Closed"
+    }
+  ],
+  "Sampangirama Nagar": [
+    {
+      "id": "21274289",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274235",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21262783",
+      "date": "2026-09-21",
+      "status": "Closed"
+    }
+  ],
+  "Sampigehalli": [
+    {
+      "id": "21287426",
+      "date": "2026-10-23",
+      "status": "Registered"
+    },
+    {
+      "id": "21271334",
+      "date": "2026-10-02",
+      "status": "Closed"
+    },
+    {
+      "id": "21270237",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21270394",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21269745",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269727",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269719",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269709",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21269845",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21268322",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21262949",
+      "date": "2026-09-21",
+      "status": "Closed"
+    },
+    {
+      "id": "21252263",
+      "date": "2026-09-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21250467",
+      "date": "2026-09-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21250485",
+      "date": "2026-09-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21250490",
+      "date": "2026-09-04",
+      "status": "Closed"
+    }
+  ],
+  "Sangama Ward": [
+    {
+      "id": "21283575",
+      "date": "2026-10-17",
+      "status": "Closed"
+    }
+  ],
+  "Sarakki": [
+    {
+      "id": "21282892",
+      "date": "2026-10-16",
+      "status": "Closed"
+    }
+  ],
+  "Sarvabhouma Nagar": [
+    {
+      "id": "21257212",
+      "date": "2026-09-13",
+      "status": "Closed"
+    }
+  ],
+  "Seshadripuram": [
+    {
+      "id": "21282442",
+      "date": "2026-10-15",
+      "status": "Closed"
+    }
+  ],
+  "Shakambarinagara": [
+    {
+      "id": "21270027",
+      "date": "2026-10-01",
+      "status": "Closed"
+    }
+  ],
+  "Shampura": [
+    {
+      "id": "21269740",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Shankar Mutt": [
+    {
+      "id": "21258311",
+      "date": "2026-09-15",
+      "status": "Registered"
+    }
+  ],
+  "Shanthinagar": [
+    {
+      "id": "21314447",
+      "date": "2026-11-24",
+      "status": "Closed"
+    }
+  ],
+  "Shettihalli": [
+    {
+      "id": "21300481",
+      "date": "2026-11-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21274273",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21274287",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21263186",
+      "date": "2026-09-22",
+      "status": "Closed"
+    }
+  ],
+  "Shivajinagar": [
+    {
+      "id": "21288376",
+      "date": "2026-10-23",
+      "status": "Closed"
+    },
+    {
+      "id": "21287506",
+      "date": "2026-10-23",
+      "status": "Closed"
+    },
+    {
+      "id": "21287177",
+      "date": "2026-10-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21274561",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21262808",
+      "date": "2026-09-21",
+      "status": "Closed"
+    },
+    {
+      "id": "21259209",
+      "date": "2026-09-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21258589",
+      "date": "2026-09-16",
+      "status": "ReOpen"
+    },
+    {
+      "id": "21258281",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "SilverJubilee Park Ward": [
+    {
+      "id": "21299905",
+      "date": "2026-11-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21269246",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Singapura": [
+    {
+      "id": "21292764",
+      "date": "2026-10-28",
+      "status": "Registered"
+    },
+    {
+      "id": "21274530",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21268283",
+      "date": "2026-09-29",
+      "status": "Closed"
+    }
+  ],
+  "Singasandra": [
+    {
+      "id": "21258519",
+      "date": "2026-09-16",
+      "status": "Registered"
+    },
+    {
+      "id": "21258511",
+      "date": "2026-09-16",
+      "status": "Closed"
+    },
+    {
+      "id": "21259000",
+      "date": "2026-09-16",
+      "status": "Closed"
+    }
+  ],
+  "Sri Lakshmi Devi Ward": [
+    {
+      "id": "21314427",
+      "date": "2026-11-24",
+      "status": "Registered"
+    },
+    {
+      "id": "21258412",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Srigandada Kaval": [
+    {
+      "id": "21274612",
+      "date": "2026-10-05",
+      "status": "Closed"
+    }
+  ],
+  "Subramanyapura": [
+    {
+      "id": "21269099",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21263547",
+      "date": "2026-09-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21262434",
+      "date": "2026-09-21",
+      "status": "Closed"
+    },
+    {
+      "id": "21255743",
+      "date": "2026-09-10",
+      "status": "Closed"
+    }
+  ],
+  "Thanisandra": [
+    {
+      "id": "21301229",
+      "date": "2026-11-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21284966",
+      "date": "2026-10-19",
+      "status": "Closed"
+    },
+    {
+      "id": "21274202",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21269936",
+      "date": "2026-09-30",
+      "status": "Closed"
+    },
+    {
+      "id": "21263165",
+      "date": "2026-09-22",
+      "status": "ReOpen"
+    },
+    {
+      "id": "21248134",
+      "date": "2026-09-02",
+      "status": "Closed"
+    }
+  ],
+  "Thindlu": [
+    {
+      "id": "21274581",
+      "date": "2026-10-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21270059",
+      "date": "2026-10-01",
+      "status": "Closed"
+    },
+    {
+      "id": "21268596",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21268443",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21267558",
+      "date": "2026-09-28",
+      "status": "Closed"
+    }
+  ],
+  "Tilak Nagara": [
+    {
+      "id": "21262288",
+      "date": "2026-09-21",
+      "status": "Closed"
+    }
+  ],
+  "V.V Puram": [
+    {
+      "id": "21282518",
+      "date": "2026-10-15",
+      "status": "Closed"
+    }
+  ],
+  "Vannarpet": [
+    {
+      "id": "21313760",
+      "date": "2026-11-23",
+      "status": "Closed"
+    },
+    {
+      "id": "21262789",
+      "date": "2026-09-21",
+      "status": "Closed"
+    }
+  ],
+  "Varthur": [
+    {
+      "id": "21263049",
+      "date": "2026-09-22",
+      "status": "Closed"
+    },
+    {
+      "id": "21261965",
+      "date": "2026-09-20",
+      "status": "Registered"
+    },
+    {
+      "id": "21250339",
+      "date": "2026-09-03",
+      "status": "Registered"
+    }
+  ],
+  "Vasanth Nagar": [
+    {
+      "id": "21301132",
+      "date": "2026-11-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21299916",
+      "date": "2026-11-05",
+      "status": "Closed"
+    },
+    {
+      "id": "21284345",
+      "date": "2026-10-18",
+      "status": "Closed"
+    }
+  ],
+  "Vibhootipura": [
+    {
+      "id": "21269818",
+      "date": "2026-09-30",
+      "status": "Closed"
+    }
+  ],
+  "Vidyaranyapura": [
+    {
+      "id": "21276827",
+      "date": "2026-10-08",
+      "status": "Closed"
+    },
+    {
+      "id": "21274975",
+      "date": "2026-10-06",
+      "status": "Closed"
+    },
+    {
+      "id": "21273182",
+      "date": "2026-10-04",
+      "status": "Closed"
+    },
+    {
+      "id": "21268164",
+      "date": "2026-09-29",
+      "status": "Closed"
+    }
+  ],
+  "Vijaya Bank Layout": [
+    {
+      "id": "21283276",
+      "date": "2026-10-17",
+      "status": "Closed"
+    },
+    {
+      "id": "21282457",
+      "date": "2026-10-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258642",
+      "date": "2026-09-16",
+      "status": "Closed"
+    }
+  ],
+  "Vinayaka Layout": [
+    {
+      "id": "21302399",
+      "date": "2026-11-08",
+      "status": "Registered"
+    },
+    {
+      "id": "21302397",
+      "date": "2026-11-08",
+      "status": "Registered"
+    },
+    {
+      "id": "21282502",
+      "date": "2026-10-15",
+      "status": "Closed"
+    }
+  ],
+  "Vishwanatha Nagenahalli": [
+    {
+      "id": "21258379",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Vishwapriya Nagara": [
+    {
+      "id": "21305124",
+      "date": "2026-11-12",
+      "status": "Closed"
+    },
+    {
+      "id": "21268199",
+      "date": "2026-09-29",
+      "status": "Closed"
+    },
+    {
+      "id": "21262967",
+      "date": "2026-09-21",
+      "status": "ReOpen"
+    },
+    {
+      "id": "21258339",
+      "date": "2026-09-15",
+      "status": "ReOpen"
+    }
+  ],
+  "Viswamanava Kuvempu Ward": [
+    {
+      "id": "21258347",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258368",
+      "date": "2026-09-15",
+      "status": "Closed"
+    },
+    {
+      "id": "21258405",
+      "date": "2026-09-15",
+      "status": "Closed"
+    }
+  ],
+  "Whitefield": [
+    {
+      "id": "21314453",
+      "date": "2026-11-24",
+      "status": "Registered"
+    },
+    {
+      "id": "21301141",
+      "date": "2026-11-06",
+      "status": "Registered"
+    },
+    {
+      "id": "21284908",
+      "date": "2026-10-19",
+      "status": "Registered"
+    },
+    {
+      "id": "21274290",
+      "date": "2026-10-05",
+      "status": "Registered"
+    },
+    {
+      "id": "21269738",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21269807",
+      "date": "2026-09-30",
+      "status": "Registered"
+    },
+    {
+      "id": "21262802",
+      "date": "2026-09-21",
+      "status": "Registered"
+    }
+  ]
+}

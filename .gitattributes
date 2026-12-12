@@ -1,0 +1,3 @@
+data/bengaluru/**/*.csv text eol=lf
+data/bengaluru/**/*.geojson text eol=lf
+outputs/**/*.csv text eol=lf
