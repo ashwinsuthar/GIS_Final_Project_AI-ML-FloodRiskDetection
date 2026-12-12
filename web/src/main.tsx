@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { Future } from "./Future";
 import { Explorer } from "./Map";
 import { file, fmt, names, type Report } from "./types";
 import "./style.css";
@@ -329,7 +330,7 @@ function App() {
         <div className="divider" />
         <span className="brandplace">Bengaluru</span>
         <nav aria-label="Study navigation">
-          {["Map explorer", "Model evaluation", "Sources & exports"].map(
+          {["Map explorer", "Future Prediction", "Model evaluation", "Sources & exports"].map(
             (k) => (
               <button
                 key={k}
@@ -353,6 +354,8 @@ function App() {
               </>
             )}
           </section>
+        ) : page === "Future Prediction" ? (
+          <Future r={r} />
         ) : (
           <>
             <div className="heading">

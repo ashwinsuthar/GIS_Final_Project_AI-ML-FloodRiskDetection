@@ -107,5 +107,34 @@ def pixel(
     }
 
 
+@app.get("/api/runs/{run}/forecast")
+def future_prediction(run: str, refresh: bool = False):
+    """Estimate next-three-day waterlogging filings, with explicit archive status."""
+    from .outlook import forecast
+
+    folder = run_dir(run)
+    try:
+        return forecast(folder, refresh)
+    except (KeyError, OSError, TypeError, ValueError, IndexError) as exc:
+        raise HTTPException(
+            503,
+            "Forecast unavailable. Check the study files and rebuild with python -m flood.forecast.",
+        ) from exc
+
+
+@app.get("/api/runs/{run}/forecast/backtest.csv")
+def forecast_validation(run: str):
+    from .outlook import fitted
+    from .weather import BASE
+
+    try:
+        fitted(run_dir(run))
+    except (KeyError, OSError, TypeError, ValueError) as exc:
+        raise HTTPException(
+            503, "Forecast validation unavailable for this study."
+        ) from exc
+    return FileResponse(BASE / "backtest.csv", filename="backtest.csv")
+
+
 if WEB.is_dir():
     app.mount("/", StaticFiles(directory=WEB, html=True), name="dashboard")

@@ -574,3 +574,20 @@ footer {
     height: 390px;
   }
 }
+
+
+/* Keep the four views usable on narrow displays. */
+@media(max-width: 970px) {
+  header .brandplace,header .divider{display:none}
+  header nav{gap:0}
+  header nav button{padding-inline:7px}
+}
+@media(max-width: 790px) {
+  header {height:auto;flex-wrap:wrap;gap:6px;padding-top:12px}
+  header nav{width:100%;margin:0;height:42px;justify-content:space-between}
+  header nav button{padding:0 3px}
+}
+@media(max-width: 480px) {
+  header nav{display:grid;grid-template-columns:1fr 1fr;height:auto}
+  header nav button{min-height:38px}
+}
