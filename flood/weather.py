@@ -1,5 +1,6 @@
 """Bengaluru ECMWF IFS prior-run precipitation, with fixed leads for replay."""
 
+import argparse
 import hashlib
 import json
 from datetime import date, datetime, timedelta, timezone
@@ -103,13 +104,28 @@ def download(first, last, timeout=20):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--outlook-only",
+        action="store_true",
+        help="Refresh just the offline forecast, leaving the training archive untouched.",
+    )
+    args = parser.parse_args()
     BASE.mkdir(exist_ok=True, parents=True)
     today = datetime.now(IST).date()
     for name, first, last in [
         ("history", FIRST, LAST),
         ("outlook", today + DAY, today + DAY),
     ]:
+        if name == "history" and args.outlook_only:
+            continue
         data = download(first, last, 90)
+        if name == "outlook" and (BASE / "fit.json").is_file():
+            from .outlook import check_weather
+
+            check_weather(
+                data, json.loads((BASE / "fit.json").read_text(encoding="utf8")), today
+            )
         print(
             name,
             data["fetched"],
@@ -117,15 +133,17 @@ def main():
             np.percentile([c["mm"] for c in data["cells"]], [0, 50, 90, 100]),
             flush=True,
         )
-        (BASE / (name + ".json")).write_text(
+        temporary = BASE / (name + ".tmp")
+        temporary.write_text(
             json.dumps(data, separators=(",", ":"), allow_nan=False), encoding="utf8"
         )
-
-
-if __name__ == "__main__":
-    main()
+        temporary.replace(BASE / (name + ".json"))
 
 
 def checksum(path):
     """Hash text consistently for both Windows and Unix git checkouts."""
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+if __name__ == "__main__":
+    main()
